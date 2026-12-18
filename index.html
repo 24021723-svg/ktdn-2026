@@ -1,0 +1,1781 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KTDN Studio — Trắc nghiệm Kế toán Doanh nghiệp 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Lora:wght@500;600;700&display=swap">
+<style>
+:root,[data-theme="dark"]{
+  --bg:#0b0f13;--surface:#12171d;--surface-2:#182028;--surface-3:#1f2933;
+  --border:#27313d;--border-hi:#3b4959;--ink:#eef2f6;--mute:#94a3b8;
+  --gold:#e0b97e;--gold-bg:#2a2216;--gold-bd:#634d2c;
+  --shuffle-bg:#e0b97e;--shuffle-ink:#16120a;
+  --ok:#41c98a;--ok-bg:#0f281e;--ok-bd:#1e6b4a;
+  --bad:#ff7b72;--bad-bg:#331819;--bad-bd:#7a2f32;
+  --blue:#79b8ff;--blue-bg:#13253b;--blue-bd:#2a4f78;
+  --pill-on-bg:#f3f5f7;--pill-on-ink:#0f1419;
+  --shadow:0 8px 28px rgba(0,0,0,.28);
+}
+[data-theme="light"]{
+  --bg:#f4f6f8;--surface:#ffffff;--surface-2:#eef1f4;--surface-3:#e4e9ee;
+  --border:#d5dce4;--border-hi:#b2becb;--ink:#141b24;--mute:#526071;
+  --gold:#9a6715;--gold-bg:#f8eedb;--gold-bd:#dec391;
+  --shuffle-bg:#d69e3d;--shuffle-ink:#1a1306;
+  --ok:#18794e;--ok-bg:#e3f5ec;--ok-bd:#9ad7bc;
+  --bad:#c02821;--bad-bg:#fce8e7;--bad-bd:#eab1ae;
+  --blue:#1c5fa8;--blue-bg:#e8f2fc;--blue-bd:#b3d1f2;
+  --pill-on-bg:#141b24;--pill-on-ink:#ffffff;
+  --shadow:0 4px 18px rgba(15,23,42,.06);
+}
+[data-theme="soft"]{
+  --bg:#e7ebee;--surface:#f2f4f6;--surface-2:#e2e6ea;--surface-3:#d6dce2;
+  --border:#c6cfd8;--border-hi:#a2b0be;--ink:#1e293b;--mute:#526072;
+  --gold:#8d5f18;--gold-bg:#ece3d2;--gold-bd:#cfb88e;
+  --shuffle-bg:#cf9b45;--shuffle-ink:#1a1307;
+  --ok:#176d47;--ok-bg:#d8ece2;--ok-bd:#92c9ae;
+  --bad:#b3261e;--bad-bg:#f5dedc;--bad-bd:#dfb0ab;
+  --blue:#1d5c9e;--blue-bg:#dde8f4;--blue-bd:#abc4e0;
+  --pill-on-bg:#1e293b;--pill-on-ink:#f8fafc;
+  --shadow:0 4px 16px rgba(15,23,42,.07);
+}
+[data-theme="sepia"]{
+  --bg:#f3ecdc;--surface:#fbf6ea;--surface-2:#ede3ce;--surface-3:#e3d6bb;
+  --border:#d6c8ad;--border-hi:#bca987;--ink:#2d2418;--mute:#6e5e48;
+  --gold:#8a5a10;--gold-bg:#efe1c1;--gold-bd:#d4ba87;
+  --shuffle-bg:#d29f46;--shuffle-ink:#201606;
+  --ok:#226b42;--ok-bg:#dcebdc;--ok-bd:#9ec6a0;
+  --bad:#a62b22;--bad-bg:#f4ded8;--bad-bd:#dab0a6;
+  --blue:#295580;--blue-bg:#e2ebf2;--blue-bd:#afc4d6;
+  --pill-on-bg:#2d2418;--pill-on-ink:#fbf6ea;
+  --shadow:0 4px 16px rgba(60,40,15,.07);
+}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Be Vietnam Pro",system-ui,-apple-system,sans-serif;
+  line-height:1.58;min-height:100vh;
+}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.hide{display:none!important}
+.wrap{max-width:1280px;margin:0 auto;padding:16px 18px 64px}
+
+/* TOP STUDIO BAR */
+.topbar{
+  position:sticky;top:0;z-index:40;
+  background:color-mix(in srgb,var(--bg) 90%,transparent);
+  backdrop-filter:blur(10px);
+  padding:12px 18px 10px;
+}
+.topbar-in{
+  max-width:1280px;margin:0 auto;
+  display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
+}
+.pill-group{
+  display:flex;align-items:center;gap:4px;
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:999px;padding:5px 7px;box-shadow:var(--shadow);
+}
+.brand{display:flex;align-items:center;gap:10px;padding:3px 14px 3px 5px}
+.brand-mark{
+  width:34px;height:34px;border-radius:50%;
+  background:var(--gold-bg);border:1px solid var(--gold-bd);
+  color:var(--gold);display:grid;place-items:center;
+  font-family:"Lora",serif;font-weight:700;font-size:.95rem;
+}
+.brand-title{font-weight:700;font-size:.9rem;line-height:1.15;white-space:nowrap}
+.brand-sub{font-size:.7rem;color:var(--mute);white-space:nowrap}
+
+.nav-btn{
+  display:inline-flex;align-items:center;gap:7px;
+  padding:7px 12px;border-radius:999px;font-size:.83rem;font-weight:500;
+  color:var(--mute);border:1px solid transparent;white-space:nowrap;
+  transition:all .15s;
+}
+.nav-btn:hover{color:var(--ink);background:var(--surface-2)}
+.nav-btn.active{
+  background:var(--surface-3);color:var(--ink);border-color:var(--border-hi);font-weight:600;
+}
+.badge{
+  font-size:.71rem;font-weight:600;padding:2px 7px;border-radius:999px;
+  background:var(--surface-2);color:var(--mute);border:1px solid var(--border);
+}
+.badge.ok{background:var(--ok-bg);color:var(--ok);border-color:var(--ok-bd)}
+.badge.gold{background:var(--gold-bg);color:var(--gold);border-color:var(--gold-bd)}
+
+.util-btn{
+  display:inline-flex;align-items:center;gap:6px;
+  padding:6px 11px;border-radius:999px;font-size:.8rem;font-weight:500;
+  color:var(--ink);background:var(--surface-2);border:1px solid var(--border);
+  white-space:nowrap;
+}
+.util-btn:hover{border-color:var(--border-hi)}
+.kbd{
+  font-size:.69rem;color:var(--mute);background:var(--surface);
+  border:1px solid var(--border);border-radius:5px;padding:1px 5px;
+}
+.swatches{display:flex;align-items:center;gap:6px;padding:4px 8px}
+.sw{
+  width:18px;height:18px;border-radius:50%;border:2px solid var(--border-hi);
+  padding:0;transition:transform .12s;
+}
+.sw:hover{transform:scale(1.12)}
+.sw.active{border-color:var(--gold);box-shadow:0 0 0 2px var(--gold-bg)}
+.sw[data-t="light"]{background:#f4f6f8}
+.sw[data-t="soft"]{background:#cbd5e1}
+.sw[data-t="sepia"]{background:#e6d6b5}
+.sw[data-t="dark"]{background:#12171d}
+
+/* HERO CARD */
+.hero{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:16px;padding:24px 26px;margin-bottom:18px;box-shadow:var(--shadow);
+}
+.eyebrow{
+  font-size:.73rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
+  color:var(--gold);margin:0 0 8px;
+}
+.hero h1{
+  font-family:"Lora",Georgia,serif;font-weight:600;
+  font-size:clamp(1.38rem,2.4vw,1.95rem);line-height:1.28;margin:0 0 8px;
+}
+.hero-sub{color:var(--mute);font-size:.9rem;margin:0 0 18px}
+.hero-sub strong{color:var(--ink)}
+
+/* SEGMENTED MODE BAR */
+.seg-bar{
+  display:inline-flex;flex-wrap:wrap;gap:4px;
+  background:var(--surface-2);border:1px solid var(--border);
+  border-radius:12px;padding:4px;margin-bottom:16px;
+}
+.seg-btn{
+  display:inline-flex;align-items:center;gap:6px;
+  padding:8px 14px;border-radius:8px;font-size:.84rem;font-weight:500;
+  color:var(--mute);transition:all .15s;
+}
+.seg-btn:hover{color:var(--ink)}
+.seg-btn.active{background:var(--pill-on-bg);color:var(--pill-on-ink);font-weight:600}
+
+/* FILTER CHIPS */
+.chip-row{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.chip{
+  display:inline-flex;align-items:center;gap:6px;
+  padding:6px 13px;border-radius:9px;font-size:.82rem;font-weight:500;
+  background:var(--surface-2);color:var(--ink);border:1px solid var(--border);
+  transition:all .15s;
+}
+.chip:hover:not(:disabled){border-color:var(--border-hi)}
+.chip:disabled{opacity:.45;cursor:not-allowed}
+.chip.done{background:var(--ok-bg);border-color:var(--ok-bd);color:var(--ok)}
+.chip.active{background:var(--pill-on-bg);color:var(--pill-on-ink);border-color:var(--pill-on-bg);font-weight:600}
+.chip.gold-btn{
+  background:var(--shuffle-bg);color:var(--shuffle-ink);
+  border-color:var(--shuffle-bg);font-weight:700;
+}
+.chip.gold-btn:hover:not(:disabled){filter:brightness(1.05)}
+
+/* QUESTION CARDS */
+.list-head{
+  display:flex;justify-content:space-between;align-items:center;
+  gap:10px;flex-wrap:wrap;margin:14px 2px 10px;color:var(--mute);font-size:.84rem;
+}
+.q-card{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:14px;padding:20px 22px;margin-bottom:14px;
+  transition:border-color .15s;
+}
+.q-card.state-ok{border-color:var(--ok-bd)}
+.q-card.state-bad{border-color:var(--bad-bd)}
+.q-meta{
+  display:flex;justify-content:space-between;align-items:center;
+  gap:8px;flex-wrap:wrap;margin-bottom:12px;
+}
+.q-tags{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.tag{
+  font-size:.73rem;font-weight:600;padding:3px 9px;border-radius:999px;
+  background:var(--surface-2);color:var(--mute);border:1px solid var(--border);
+}
+.tag.core{background:var(--gold-bg);color:var(--gold);border-color:var(--gold-bd)}
+.tag.ext{background:var(--ok-bg);color:var(--ok);border-color:var(--ok-bd)}
+.tag.ext-csv{background:var(--blue-bg);color:var(--blue);border-color:var(--blue-bd)}
+.tag.bad{background:var(--bad-bg);color:var(--bad);border-color:var(--bad-bd)}
+.tag.ok{background:var(--ok-bg);color:var(--ok);border-color:var(--ok-bd)}
+.save-btn{
+  font-size:.78rem;padding:4px 10px;border-radius:999px;
+  background:var(--surface-2);border:1px solid var(--border);color:var(--mute);
+}
+.save-btn.saved{background:var(--gold-bg);color:var(--gold);border-color:var(--gold-bd);font-weight:600}
+.q-text{font-size:1.01rem;font-weight:600;margin:0 0 14px;line-height:1.5}
+.opts{display:grid;gap:8px}
+.opt{
+  display:flex;align-items:flex-start;gap:10px;width:100%;text-align:left;
+  padding:11px 14px;border-radius:10px;font-size:.92rem;
+  background:var(--surface-2);border:1px solid var(--border);color:var(--ink);
+  transition:border-color .14s,background .14s;
+}
+.opt:hover:not(:disabled){border-color:var(--gold);background:var(--surface-3)}
+.opt:disabled{cursor:default}
+.opt .ltr{
+  flex:0 0 24px;height:24px;border-radius:6px;display:grid;place-items:center;
+  font-size:.78rem;font-weight:700;background:var(--surface);border:1px solid var(--border);
+}
+.opt.selected{border-color:var(--blue);background:var(--blue-bg)}
+.opt.selected .ltr{background:var(--blue);color:#0b0f13;border-color:var(--blue)}
+.opt.ok{border-color:var(--ok-bd);background:var(--ok-bg);color:var(--ink);font-weight:500}
+.opt.ok .ltr{background:var(--ok);color:#0b0f13;border-color:var(--ok)}
+.opt.bad{border-color:var(--bad-bd);background:var(--bad-bg);color:var(--ink)}
+.opt.bad .ltr{background:var(--bad);color:#fff;border-color:var(--bad)}
+
+.fb{
+  margin-top:14px;padding:14px 16px;border-radius:10px;
+  background:var(--surface-2);border:1px solid var(--border);
+  border-left:4px solid var(--gold);font-size:.9rem;
+}
+.fb h4{margin:0 0 6px;font-size:.94rem}
+.fb p{margin:6px 0}
+.fb .why-lbl{color:var(--gold);font-weight:700}
+.fb .ex-lbl{color:var(--blue);font-weight:700}
+.v-ok{color:var(--ok)}.v-bad{color:var(--bad)}
+
+/* PAGINATION */
+.pager{display:flex;justify-content:center;align-items:center;gap:8px;flex-wrap:wrap;margin:20px 0 6px}
+
+/* HANDBOOK LAYOUT */
+.grid-2{display:grid;grid-template-columns:280px 1fr;gap:16px;align-items:start}
+.side-list{
+  background:var(--surface);border:1px solid var(--border);border-radius:14px;
+  padding:10px;display:grid;gap:4px;position:sticky;top:76px;
+}
+.ch-item{
+  display:flex;justify-content:space-between;align-items:center;gap:8px;
+  padding:9px 12px;border-radius:9px;text-align:left;font-size:.86rem;color:var(--mute);
+  border:1px solid transparent;
+}
+.ch-item:hover{background:var(--surface-2);color:var(--ink)}
+.ch-item.active{background:var(--surface-3);color:var(--ink);border-color:var(--border-hi);font-weight:600}
+.doc-card{
+  background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:24px 26px;
+}
+.doc-card h2{font-family:"Lora",serif;margin:0 0 12px;font-size:1.45rem}
+.doc-card ul{padding-left:18px;margin:10px 0}
+.doc-card li{margin:7px 0;font-size:.93rem}
+.callout{
+  margin:14px 0;padding:12px 15px;border-radius:10px;
+  background:var(--gold-bg);border:1px solid var(--gold-bd);font-size:.89rem;
+}
+
+/* ESSAY & EXAM */
+.ta{
+  width:100%;min-height:92px;padding:10px 12px;margin:8px 0 10px;border-radius:10px;
+  background:var(--surface-2);border:1px solid var(--border);resize:vertical;font-size:.9rem;
+}
+.timer-bar{
+  position:sticky;top:74px;z-index:20;
+  display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;
+  background:var(--surface);border:1px solid var(--gold-bd);border-radius:12px;
+  padding:12px 18px;margin-bottom:16px;box-shadow:var(--shadow);
+}
+.timer{font-variant-numeric:tabular-nums;font-weight:700;font-size:1.15rem;color:var(--gold)}
+.score-big{font-family:"Lora",serif;font-size:2.3rem;font-weight:700;margin:0}
+
+/* TABLES */
+.tbl-wrap{overflow-x:auto;margin:12px 0}
+table{width:100%;border-collapse:collapse;font-size:.88rem}
+th,td{padding:9px 12px;border-bottom:1px solid var(--border);text-align:left;vertical-align:top}
+th{color:var(--gold);font-weight:600;background:var(--surface-2)}
+
+/* HISTORY */
+.hist-row{
+  display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;
+  padding:12px 16px;border-radius:10px;background:var(--surface-2);border:1px solid var(--border);
+  margin-bottom:8px;font-size:.88rem;
+}
+
+/* MODAL */
+.modal-bg{
+  position:fixed;inset:0;z-index:80;background:rgba(0,0,0,.62);
+  display:grid;place-items:start center;padding:56px 16px 24px;overflow-y:auto;
+}
+.modal{
+  width:min(760px,100%);background:var(--surface);border:1px solid var(--border-hi);
+  border-radius:16px;padding:18px 20px;box-shadow:var(--shadow);
+}
+.modal-hd{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}
+.search-in{
+  width:100%;padding:11px 14px;border-radius:10px;font-size:.95rem;
+  background:var(--surface-2);border:1px solid var(--border-hi);margin-bottom:12px;
+}
+.res-list{display:grid;gap:8px;max-height:58vh;overflow-y:auto}
+.res-item{
+  text-align:left;padding:11px 13px;border-radius:10px;
+  background:var(--surface-2);border:1px solid var(--border);width:100%;
+}
+.res-item:hover{border-color:var(--gold)}
+
+.footer-note{
+  margin-top:26px;padding:14px 16px;border-radius:12px;
+  border:1px dashed var(--border-hi);color:var(--mute);font-size:.82rem;text-align:center;
+}
+
+@media (max-width:960px){
+  .grid-2{grid-template-columns:1fr}
+  .side-list{position:static;grid-template-columns:repeat(auto-fill,minmax(170px,1fr))}
+}
+@media (max-width:720px){
+  .topbar{padding:8px 10px}
+  .topbar-in{gap:6px}
+  .pill-group{max-width:100%;overflow-x:auto}
+  .hero{padding:18px 16px}
+  .q-card{padding:16px}
+  .kbd{display:none}
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <div class="pill-group brand">
+      <div class="brand-mark">KT</div>
+      <div>
+        <div class="brand-title">KTDN Studio</div>
+        <div class="brand-sub">2026 · Thực chiến Edition</div>
+      </div>
+    </div>
+
+    <nav class="pill-group" id="mainNav" aria-label="Điều hướng chính">
+      <button class="nav-btn" data-view="handbook">📖 Cẩm nang <span class="badge" id="bHandbook">0/9 Ch</span></button>
+      <button class="nav-btn active" data-view="quiz">📝 Trắc nghiệm <span class="badge ok" id="bQuiz">0 câu · 0 sai</span></button>
+      <button class="nav-btn" data-view="essay">💻 Tự luận <span class="badge" id="bEssay">0/10</span></button>
+      <button class="nav-btn" data-view="mock">🎯 Thi thử <span class="badge gold">20 TN + 3 TL</span></button>
+      <button class="nav-btn" data-view="appendix">⚡ Phụ lục</button>
+    </nav>
+
+    <div class="pill-group">
+      <button class="util-btn" id="openSaved">💾 Đã lưu <span class="badge ok" id="bSaved">0</span></button>
+      <button class="util-btn" id="openSearch">🔍 Tìm <span class="kbd">Ctrl K</span></button>
+      <div class="swatches" role="group" aria-label="Đổi màu giao diện">
+        <button class="sw" data-t="light" title="Nền sáng"></button>
+        <button class="sw" data-t="soft" title="Nền xám dịu"></button>
+        <button class="sw" data-t="sepia" title="Nền giấy ấm"></button>
+        <button class="sw active" data-t="dark" title="Nền tối Obsidian"></button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <!-- VIEW 1: TRẮC NGHIỆM -->
+  <section id="view-quiz">
+    <div class="hero">
+      <p class="eyebrow" id="heroEyebrow">KHO TRẮC NGHIỆM MỞ RỘNG · THỰC CHIẾN &amp; PHỎNG VẤN (KTDN-BANK-2026)</p>
+      <h1 id="heroTitle">Đang tải ngân hàng câu hỏi...</h1>
+      <p class="hero-sub" id="heroProgress"></p>
+
+      <div class="seg-bar" role="tablist">
+        <button class="seg-btn active" data-mode="practice">📚 Luyện theo Chuyên đề</button>
+        <button class="seg-btn" data-mode="quick20">⏱ Thi thử nhanh (20 câu)</button>
+        <button class="seg-btn" data-mode="wrong" id="btnModeWrong">🎯 Ôn câu sai (0)</button>
+        <button class="seg-btn" data-mode="history" id="btnModeHist">📜 Lịch sử thi (0)</button>
+      </div>
+
+      <div id="practiceControls">
+        <div class="chip-row" id="chapterChips"></div>
+        <div class="chip-row" id="sourceRow">
+          <button class="chip active" data-src="all" id="srcAll">Mọi nguồn</button>
+          <button class="chip" data-src="core" id="srcCore">★ Trọng tâm &amp; PV</button>
+          <button class="chip" data-src="ext" id="srcExt">Tình huống mở rộng</button>
+          <button class="chip gold-btn" id="btnShuffle">🔀 Xáo trộn</button>
+          <button class="chip" id="btnResetSet">↻ Làm lại bộ câu này</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="quizBody"></div>
+  </section>
+
+  <!-- VIEW 2: CẨM NANG -->
+  <section id="view-handbook" class="hide">
+    <div class="hero">
+      <p class="eyebrow">CẨM NANG NGHIỆP VỤ · CẬP NHẬT 2025–2026</p>
+      <h1>Tóm Tắt Trọng Tâm 9 Chuyên Đề Kế Toán Doanh Nghiệp</h1>
+      <p class="hero-sub" id="hbProgress"></p>
+    </div>
+    <div class="grid-2">
+      <div class="side-list" id="hbMenu"></div>
+      <div class="doc-card" id="hbContent"></div>
+    </div>
+  </section>
+
+  <!-- VIEW 3: TỰ LUẬN -->
+  <section id="view-essay" class="hide">
+    <div class="hero">
+      <p class="eyebrow">TÌNH HUỐNG THỰC CHIẾN &amp; PHỎNG VẤN CHUYÊN SÂU</p>
+      <h1>10 Câu Tự Luận Xử Lý Nghiệp Vụ &amp; Trả Lời Nhà Tuyển Dụng</h1>
+      <p class="hero-sub" id="esProgress"></p>
+      <div class="seg-bar">
+        <button class="seg-btn active" data-esf="all">Tất cả (10)</button>
+        <button class="seg-btn" data-esf="todo">Chưa hoàn thành</button>
+        <button class="seg-btn" data-esf="done">Đã hoàn thành</button>
+      </div>
+    </div>
+    <div id="essayList"></div>
+  </section>
+
+  <!-- VIEW 4: THI THỬ TỔNG HỢP -->
+  <section id="view-mock" class="hide">
+    <div class="hero">
+      <p class="eyebrow">MÔ PHỎNG BÀI TEST TUYỂN DỤNG KẾ TOÁN TỔNG HỢP / THUẾ</p>
+      <h1>Thi Thử Tổng Hợp: 20 Câu Trắc Nghiệm + 3 Tình Huống Tự Luận</h1>
+      <p class="hero-sub">Tự động bốc ngẫu nhiên từ toàn bộ kho câu hỏi, bấm giờ 30 phút. Nộp bài để xem điểm số, đáp án, giải thích chi tiết từng câu và lưu vào Lịch sử thi.</p>
+      <div class="chip-row">
+        <button class="chip gold-btn" id="startMockBtn">▶ Bắt đầu đề thi mới (30 phút)</button>
+        <button class="chip hide" id="resetMockBtn">↻ Hủy &amp; tạo đề khác</button>
+      </div>
+    </div>
+    <div id="mockBody"></div>
+  </section>
+
+  <!-- VIEW 5: PHỤ LỤC -->
+  <section id="view-appendix" class="hide">
+    <div class="hero">
+      <p class="eyebrow">BẢNG TRA CỨU NHANH KHI LÀM VIỆC &amp; ĐI PHỎNG VẤN</p>
+      <h1>Phụ Lục: Mốc Thời Hạn, Biểu Thuế 2026 &amp; Checklist Kiểm Soát</h1>
+      <p class="hero-sub">Tổng hợp các con số cốt lõi hay bị hỏi nhất trong bài test đầu vào và thanh tra thuế.</p>
+    </div>
+
+    <div class="doc-card" style="margin-bottom:16px">
+      <h2>1. Các ngưỡng &amp; mốc thời hạn bắt buộc nhớ</h2>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>Nội dung</th><th>Mức / Thời hạn</th><th>Lưu ý thực tế</th></tr></thead>
+          <tbody>
+            <tr><td>Thanh toán không dùng tiền mặt khấu trừ GTGT</td><td><strong>Từ 5 triệu đồng trở lên</strong> (đã gồm VAT)</td><td>Luật GTGT 2024 &amp; NĐ 181/2025 (từ 01/7/2025). Cộng gộp nếu mua nhiều lần cùng ngày, cùng nhà cung cấp.</td></tr>
+            <tr><td>Khấu trừ thuế TNCN vãng lai / HĐ dưới 3 tháng</td><td><strong>Từ 2 triệu đồng/lần</strong> → khấu trừ 10%</td><td>Tạm chưa trừ nếu đủ điều kiện và lập cam kết 08/CK-TNCN.</td></tr>
+            <tr><td>Nguyên giá ghi nhận TSCĐ (TK 211)</td><td><strong>Từ 30 triệu đồng trở lên</strong> &amp; dùng &gt; 1 năm</td><td>Dưới 30 triệu hạch toán CCDC, phân bổ tối đa 3 năm (TK 242).</td></tr>
+            <tr><td>Hạn nộp tờ khai GTGT, TNCN định kỳ</td><td>Tháng: <strong>20 tháng sau</strong> · Quý: <strong>cuối tháng đầu quý sau</strong></td><td>Khai quý áp dụng khi doanh thu năm trước ≤ 50 tỷ đồng.</td></tr>
+            <tr><td>Tạm nộp thuế TNDN 4 quý</td><td>Tối thiểu <strong>80%</strong> số quyết toán năm (trước 30/01)</td><td>Thiếu dưới 80% tính tiền chậm nộp 0,03%/ngày từ 31/01.</td></tr>
+            <tr><td>Hạn nộp BCTC &amp; Quyết toán TNDN, TNCN tổ chức</td><td>Ngày cuối tháng thứ 3 (ngày thứ 90) sau năm tài chính</td><td>Năm dương lịch: thường là 31/03 (năm nhuận 30/03).</td></tr>
+            <tr><td>Thời hạn lưu trữ chứng từ, sổ sách, BCTC</td><td>Tối thiểu <strong>10 năm</strong></td><td>Tài liệu dùng quản lý điều hành không ghi sổ trực tiếp: 5 năm.</td></tr>
+            <tr><td>Thời hạn chuyển lỗ TNDN</td><td>Tối đa <strong>5 năm liên tiếp</strong></td><td>Tính từ năm tiếp sau năm phát sinh lỗ.</td></tr>
+            <tr><td>Trần chi phí lãi vay giao dịch liên kết</td><td><strong>30% EBITDA</strong></td><td>Phần vượt được chuyển kỳ sau tối đa 5 năm.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="doc-card" style="margin-bottom:16px">
+      <h2>2. Thuế TNCN 2026 (Biểu lũy tiến 5 bậc) &amp; Thuế TNDN (Luật 67/2025/QH15)</h2>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>Bậc TNCN</th><th>Thu nhập tính thuế / tháng</th><th>Thuế suất</th><th>Công thức tính nhanh (triệu đồng)</th></tr></thead>
+          <tbody>
+            <tr><td>Bậc 1</td><td>Đến 10 triệu</td><td>5%</td><td>TNTT × 5%</td></tr>
+            <tr><td>Bậc 2</td><td>Trên 10 đến 30 triệu</td><td>10%</td><td>TNTT × 10% − 0,5</td></tr>
+            <tr><td>Bậc 3</td><td>Trên 30 đến 60 triệu</td><td>20%</td><td>TNTT × 20% − 3,5</td></tr>
+            <tr><td>Bậc 4</td><td>Trên 60 đến 100 triệu</td><td>30%</td><td>TNTT × 30% − 9,5</td></tr>
+            <tr><td>Bậc 5</td><td>Trên 100 triệu</td><td>35%</td><td>TNTT × 35% − 14,5</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="callout">
+        <strong>Giảm trừ gia cảnh 2026:</strong> Bản thân <strong>15,5 triệu/tháng</strong> · Người phụ thuộc <strong>6,2 triệu/tháng</strong>.<br>
+        <strong>Thuế suất TNDN (Luật 67/2025/QH15):</strong> Doanh thu năm trước ≤ 3 tỷ → <strong>15%</strong> · Trên 3 đến ≤ 50 tỷ → <strong>17%</strong> · Phổ thông (&gt; 50 tỷ) → <strong>20%</strong> (kiểm tra điều kiện loại trừ công ty con/liên kết).<br>
+        <strong>Chế độ kế toán 2026:</strong> Thông tư <strong>99/2025/TT-BTC</strong> thay thế Thông tư 200/2014/TT-BTC từ 01/01/2026.
+      </div>
+    </div>
+
+    <div class="doc-card">
+      <h2>3. Checklist 7 bước đối chiếu trước khi khóa sổ &amp; nộp BCTC</h2>
+      <ul>
+        <li><strong>Quỹ tiền mặt (TK 111) &amp; Ngân hàng (TK 112):</strong> Tuyệt đối không âm quỹ tại bất kỳ ngày nào; số dư 112 khớp 100% sao kê/xác nhận số dư ngân hàng 31/12.</li>
+        <li><strong>Thuế GTGT (TK 133 ↔ chỉ tiêu [43]):</strong> Kết chuyển thuế GTGT đầu vào – đầu ra cuối kỳ, đảm bảo dư Nợ 133 (hoặc dư Có 3331) khớp tờ khai kỳ cuối năm.</li>
+        <li><strong>Doanh thu (TK 511 + 515 + 711 ↔ Tờ khai GTGT):</strong> Lập bảng giải trình mọi khoản chênh lệch giữa tổng DT tờ khai GTGT và BCTC/quyết toán TNDN.</li>
+        <li><strong>Hàng tồn kho (TK 152, 155, 156):</strong> Chạy kiểm tra không bị âm kho tức thời từng mã hàng; kiểm kê thực tế cuối năm.</li>
+        <li><strong>Công nợ (TK 131, 331):</strong> Lập biên bản đối chiếu công nợ các khách hàng/NCC lớn; rà soát nợ quá hạn để trích lập dự phòng.</li>
+        <li><strong>Chi phí trả trước (TK 242) &amp; TSCĐ (TK 211/214):</strong> Bảng phân bổ và khấu hao khớp sổ cái; kiểm tra khung thời gian khấu hao hợp lệ thuế.</li>
+        <li><strong>Lương &amp; TNCN (TK 334, 338, 3335):</strong> Tổng lương chịu thuế trên sổ khớp với quyết toán TNCN mẫu 05/QTT-TNCN; rà soát HĐLĐ, chấm công, cam kết 08.</li>
+      </ul>
+    </div>
+  </section>
+
+  <p class="footer-note">
+    Nội dung ôn luyện nghiệp vụ tham khảo Luật GTGT 2024, NĐ 181/2025, NĐ 70/2025, Luật TNDN 67/2025/QH15, Luật TNCN 109/2025/QH15, NQ 110/2025/UBTVQH15 và TT 99/2025/TT-BTC. Chính sách thuế thay đổi thường xuyên, hãy đối chiếu văn bản pháp luật hiện hành trước khi áp dụng thực tế.
+  </p>
+</main>
+
+<!-- MODAL TÌM KIẾM -->
+<div id="searchModal" class="modal-bg hide" role="dialog" aria-modal="true" aria-label="Tìm kiếm nhanh">
+  <div class="modal">
+    <div class="modal-hd">
+      <strong>🔍 Tìm kiếm nhanh câu hỏi, cẩm nang &amp; tự luận</strong>
+      <button class="chip" id="closeSearch">Đóng (Esc)</button>
+    </div>
+    <input type="search" class="search-in" id="searchInput" placeholder="Gõ từ khóa: 5 triệu, MST, 08/CK-TNCN, EBITDA, âm kho, TT 99, phỏng vấn...">
+    <div class="res-list" id="searchResults"></div>
+  </div>
+</div>
+
+<!-- MODAL ĐÃ LƯU -->
+<div id="savedModal" class="modal-bg hide" role="dialog" aria-modal="true" aria-label="Câu hỏi đã lưu">
+  <div class="modal">
+    <div class="modal-hd">
+      <strong>💾 Danh sách câu hỏi đã lưu để ôn tập</strong>
+      <button class="chip" id="closeSaved">Đóng (Esc)</button>
+    </div>
+    <div class="res-list" id="savedList"></div>
+  </div>
+</div>
+
+<script>
+/* =====================================================================
+   TÙY CHỌN: Dán link Google Sheets đã Publish dạng CSV để nạp thêm câu hỏi
+   Cột CSV: tp,q,o1,o2,o3,o4,a,why,ex
+   ===================================================================== */
+const SHEET_CSV_URL = "";
+
+const TP = {
+  hd: { short: "Ch.1 Hóa đơn & CT", full: "Kiểm tra hóa đơn & chứng từ" },
+  gtgt: { short: "Ch.2 Thuế GTGT", full: "Kê khai thuế GTGT" },
+  tncn: { short: "Ch.3 Thuế TNCN", full: "Thuế TNCN & quyết toán lương" },
+  tndn: { short: "Ch.4 Thuế TNDN", full: "Thuế TNDN & chi phí được trừ" },
+  dc: { short: "Ch.5 Đối chiếu sổ sách", full: "Đối chiếu sổ sách – thuế" },
+  bctc: { short: "Ch.6 BCTC & Quyết toán", full: "Lập BCTC & quyết toán năm" },
+  cqt: { short: "Ch.7 Giải trình CQT", full: "Làm việc & giải trình cơ quan thuế" },
+  thucchien: { short: "Ch.8 Thực chiến DN", full: "Kinh nghiệm thực chiến doanh nghiệp" },
+  pv: { short: "Ch.9 Phỏng vấn", full: "Câu hỏi nhà tuyển dụng hay hỏi" }
+};
+const TP_KEYS = Object.keys(TP);
+
+/* ===== 43 CÂU TRỌNG TÂM, TÌNH HUỐNG CHUYÊN SÂU & PHỎNG VẤN ===== */
+const CORE_Q = [
+  {tp:"hd",q:"Công ty mua laptop giá 8.000.000đ (đã gồm VAT 10%), thanh toán bằng tiền mặt. Thuế GTGT đầu vào của hóa đơn này xử lý thế nào?",
+   o:["Được khấu trừ bình thường vì dưới 20 triệu","Không được khấu trừ vì từ 5 triệu trở lên phải có chứng từ thanh toán không dùng tiền mặt","Chỉ được khấu trừ 50%","Được khấu trừ nếu có hợp đồng mua bán"],a:1,
+   why:"Từ 01/7/2025 (Luật Thuế GTGT 2024 và Nghị định 181/2025), hàng hóa, dịch vụ mua vào từ 5 triệu đồng trở lên (đã gồm VAT) phải có chứng từ thanh toán không dùng tiền mặt mới được khấu trừ thuế GTGT. Ngưỡng 20 triệu cũ không còn áp dụng.",
+   ex:"VAT đầu vào = 8.000.000 / 1,1 × 10% ≈ 727.273đ. Trả tiền mặt thì mất khoản khấu trừ này; chuyển khoản từ tài khoản công ty thì được khấu trừ đủ."},
+  {tp:"hd",q:"Hóa đơn điện tử đã gửi cho khách nhưng ghi SAI mã số thuế người mua. Cách xử lý đúng là gì?",
+   o:["Sửa tay trên bản in rồi đóng dấu treo","Chỉ cần gửi email xác nhận cho khách là đủ","Lập hóa đơn thay thế (hoặc điều chỉnh) theo quy định và xử lý sai sót trên hệ thống thuế","Xóa hóa đơn khỏi phần mềm rồi xuất số mới"],a:2,
+   why:"Hóa đơn điện tử đã cấp mã/truyền dữ liệu lên cơ quan thuế không thể tự ý xóa hay sửa tay. Sai mã số thuế, số tiền, thuế suất phải lập hóa đơn điều chỉnh hoặc thay thế có dấu vết rõ ràng.",
+   ex:"Bên bán xuất hóa đơn 50 triệu ghi nhầm MST 0101234567 thay vì 0109999999. Bên bán phải lập hóa đơn thay thế ghi đúng MST và nêu rõ thay thế cho hóa đơn số..., ký hiệu..., ngày..."},
+  {tp:"hd",q:"Theo Nghị định 70/2025/NĐ-CP sửa đổi Nghị định 123/2020, hóa đơn điện tử khởi tạo từ máy tính tiền kết nối cơ quan thuế có bắt buộc phải có chữ ký số của người bán không?",
+   o:["Bắt buộc có chữ ký số mới hợp lệ","Không bắt buộc có chữ ký số; vẫn là chứng từ hợp pháp để xác định nghĩa vụ thuế","Chỉ hợp lệ với hóa đơn dưới 2 triệu đồng","Chỉ dùng cho cá nhân, doanh nghiệp không được đưa vào chi phí"],a:1,
+   why:"Hóa đơn điện tử khởi tạo từ máy tính tiền kết nối chuyển dữ liệu trực tiếp đến cơ quan thuế được thiết kế cho bán lẻ, F&B, dịch vụ liên tục nên không bắt buộc chữ ký số, nhưng vẫn là hóa đơn hợp pháp để tính chi phí và thuế.",
+   ex:"Nhân viên đi tiếp khách tại nhà hàng nhận hóa đơn khởi tạo từ máy tính tiền có mã tra cứu cơ quan thuế, đúng MST công ty và thanh toán chuyển khoản: kế toán vẫn hạch toán chi phí và khấu trừ thuế bình thường."},
+  {tp:"hd",q:"Khi kiểm soát hóa đơn đầu vào trước khi thanh toán và kê khai, bước nào quan trọng nhất để phòng tránh rủi ro hóa đơn của 'doanh nghiệp ma'?",
+   o:["Chỉ cần xem bản PDF có chữ ký số hiển thị màu xanh","Tra cứu tình trạng hoạt động của MST bên bán trên cổng ngành thuế và đối chiếu bộ chứng từ đi kèm (hợp đồng, giao nhận, thanh toán)","Kiểm tra xem hóa đơn có đóng dấu đỏ hay không","Gọi điện hỏi kế toán bên bán xem họ đã nộp thuế chưa"],a:1,
+   why:"Bản PDF có thể bị chỉnh sửa, còn doanh nghiệp bỏ địa chỉ kinh doanh vẫn có thể đã kịp phát hành hóa đơn trước khi bị khóa. Kế toán phải kiểm tra file XML gốc, tra cứu tình trạng MST bên bán tại thời điểm xuất hóa đơn và chứng minh giao dịch có thật.",
+   ex:"Công ty mua 300 triệu tiền vật tư. Trước khi chuyển khoản, kế toán tra cứu trên hoadondientu.gdt.gov.vn phát hiện bên bán 'Ngừng hoạt động nhưng chưa hoàn thành thủ tục đóng MST' → dừng thanh toán ngay để làm rõ."},
+  {tp:"hd",q:"Thời điểm lập hóa đơn đối với hoạt động bán hàng hóa là khi nào?",
+   o:["Khi khách hàng thanh toán đủ 100% tiền hàng","Khi chuyển giao quyền sở hữu hoặc quyền sử dụng hàng hóa cho người mua, không phân biệt đã thu tiền hay chưa","Cuối tháng tổng hợp xuất một hóa đơn duy nhất cho mọi đơn hàng","Khi bên mua yêu cầu lấy hóa đơn"],a:1,
+   why:"Pháp luật về hóa đơn tách bạch thời điểm xuất hóa đơn với thời điểm thu tiền. Trì hoãn xuất hóa đơn chờ thu tiền dẫn tới hành vi lập hóa đơn không đúng thời điểm và bị xử phạt hành chính rất nặng.",
+   ex:"Ngày 28/03 công ty giao xong lô hàng 200 triệu (có biên bản giao nhận), khách hẹn 15/04 trả tiền. Kế toán bắt buộc phải xuất hóa đơn vào ngày 28/03, không được đợi sang tháng 4."},
+  {tp:"hd",q:"Doanh nghiệp mua 3 hóa đơn cùng một nhà cung cấp trong cùng một ngày, mỗi hóa đơn 2.500.000đ (đã gồm VAT), thanh toán toàn bộ bằng tiền mặt. Khoản VAT đầu vào xử lý thế nào?",
+   o:["Được khấu trừ cả 3 hóa đơn vì từng hóa đơn dưới 5 triệu","Không được khấu trừ vì tổng giá trị mua trong cùng một ngày của cùng nhà cung cấp từ 5 triệu trở lên nhưng trả tiền mặt","Chỉ được khấu trừ 1 hóa đơn đầu tiên","Được khấu trừ nếu tách thành 3 phiếu chi khác nhau"],a:1,
+   why:"Quy định chống hành vi cố tình xé lẻ hóa đơn trong ngày để lách ngưỡng thanh toán không dùng tiền mặt. Tổng giá trị mua nhiều lần trong cùng một ngày từ cùng một nhà cung cấp từ 5 triệu trở lên bắt buộc phải thanh toán không dùng tiền mặt.",
+   ex:"Ngày 10/06 mua văn phòng phẩm 3 lần tại cùng Công ty A: 2,5tr + 2,5tr + 2,5tr = 7,5 triệu. Chi tiền mặt sẽ mất quyền khấu trừ GTGT và rủi ro bị loại chi phí TNDN."},
+
+  {tp:"gtgt",q:"Công ty khai thuế GTGT theo quý. Hạn nộp tờ khai GTGT quý III (tháng 7–9) là ngày nào?",
+   o:["Ngày 20/10","Ngày 31/10","Ngày 30/11","Ngày 31/12"],a:1,
+   why:"Kỳ khai quý có hạn nộp chậm nhất là ngày cuối cùng của tháng đầu quý sau; kỳ khai tháng là ngày 20 của tháng sau. Nếu trùng ngày nghỉ lễ/cuối tuần thì lùi sang ngày làm việc tiếp theo.",
+   ex:"Quý III kết thúc 30/09 → tháng đầu quý IV là tháng 10 (có 31 ngày) → hạn chót nộp tờ khai và tiền thuế là 31/10."},
+  {tp:"gtgt",q:"Doanh nghiệp phát hiện bỏ sót 1 hóa đơn GTGT đầu vào hợp lệ của quý I khi đang làm tờ khai quý III (cơ quan thuế chưa công bố quyết định thanh tra). Xử lý đúng là gì?",
+   o:["Không được kê khai nữa, mất trắng thuế GTGT","Khai bổ sung tờ khai thuế của kỳ phát sinh sai sót (quý I) theo quy định quản lý thuế hiện hành","Cộng dồn vào hóa đơn đầu ra để cấn trừ","Hạch toán thẳng vào giá vốn hàng bán mà không cần rà soát"],a:1,
+   why:"Khi phát hiện hóa đơn đầu vào bị sót, cần khai bổ sung kỳ gốc (nếu làm thay đổi số thuế phải nộp/còn được khấu trừ kỳ trước) trước khi cơ quan thuế công bố quyết định kiểm tra, thanh tra tại trụ sở.",
+   ex:"Quý I quên kê hóa đơn mua máy móc có VAT 15 triệu. Kế toán lập tờ khai bổ sung quý I tăng số thuế khấu trừ, rồi theo dõi chỉ tiêu điều chỉnh tăng [38] trên tờ khai kỳ hiện tại nếu số dư thay đổi."},
+  {tp:"gtgt",q:"Khác biệt cốt lõi giữa hàng hóa 'chịu thuế suất 0%' (hàng xuất khẩu) và hàng hóa 'không chịu thuế GTGT' (sản phẩm phần mềm, dạy học) là gì?",
+   o:["Giống nhau hoàn toàn vì đều không phải nộp VAT đầu ra","Hàng chịu thuế 0% được khấu trừ/hoàn thuế GTGT đầu vào; hàng không chịu thuế GTGT KHÔNG được khấu trừ thuế GTGT đầu vào","Hàng không chịu thuế được hoàn thuế đầu vào, còn 0% thì không","Hàng 0% không phải xuất hóa đơn, còn không chịu thuế phải xuất hóa đơn"],a:1,
+   why:"Thuế suất 0% khuyến khích xuất khẩu nên cho khấu trừ/hoàn lại toàn bộ VAT đầu vào. Đối tượng không chịu thuế nằm ngoài phạm vi khấu trừ nên VAT đầu vào phải tính vào chi phí hoặc nguyên giá.",
+   ex:"Xuất khẩu dệt may (0%) mua vải có VAT 200tr → được khấu trừ/hoàn 200tr. Gia công phần mềm trong nước (không chịu thuế) mua máy tính VAT 20tr → cộng thẳng 20tr vào giá trị máy tính."},
+  {tp:"gtgt",q:"Doanh nghiệp kinh doanh cả hàng hóa chịu thuế GTGT (10%) và không chịu thuế GTGT. Có một hóa đơn tiền điện dùng chung cho cả công ty (không tách riêng được). Thuế GTGT đầu vào xử lý thế nào?",
+   o:["Khấu trừ 100% vì điện là chi phí thiết yếu","Không được khấu trừ đồng nào","Phân bổ tỷ lệ được khấu trừ theo tỷ lệ doanh thu chịu thuế trên tổng doanh thu trong kỳ","Chia đều 50/50"],a:2,
+   why:"Thuế GTGT đầu vào dùng chung mà không hạch toán riêng được bắt buộc phải phân bổ theo tỷ lệ doanh thu (phụ lục 01-4A/GTGT) và điều chỉnh lại theo tỷ lệ cả năm khi kết thúc năm.",
+   ex:"Tổng DT 10 tỷ, chịu thuế 7 tỷ (70%), không chịu thuế 3 tỷ (30%). Tiền điện dùng chung VAT 10tr → khấu trừ 7tr, 3tr còn lại đưa vào chi phí."},
+  {tp:"gtgt",q:"Công ty xuất hàng hóa tồn kho để biếu tặng khách hàng nhân dịp lễ (không thu tiền). Kế toán có phải xuất hóa đơn GTGT và tính thuế đầu ra không?",
+   o:["Không cần xuất hóa đơn vì không thu được tiền","Phải lập hóa đơn và tính thuế GTGT đầu ra như bán hàng thông thường (trừ khuyến mại đăng ký đúng luật có giá tính thuế bằng 0)","Chỉ cần lập phiếu xuất kho nội bộ","Chỉ xuất hóa đơn nếu giá trị trên 5 triệu đồng"],a:1,
+   why:"Hàng hóa cho, biếu, tặng vẫn là tiêu dùng hàng hóa nên phải lập hóa đơn theo giá hàng cùng loại tại thời điểm phát sinh. Riêng khuyến mại đúng pháp luật thương mại thì giá tính thuế bằng 0.",
+   ex:"Tặng 10 giỏ hàng mẫu (giá bán 1tr/giỏ, VAT 10%) không đăng ký khuyến mại → xuất hóa đơn giá tính thuế 10tr và nộp VAT đầu ra 1tr."},
+
+  {tp:"tncn",q:"Từ kỳ tính thuế năm 2026 theo quy định mới (Nghị quyết 110/2025/UBTVQH15 và Luật Thuế TNCN 109/2025/QH15), mức giảm trừ gia cảnh và biểu thuế lũy tiến áp dụng thế nào?",
+   o:["11 triệu bản thân, 4,4 triệu/người phụ thuộc; biểu thuế 7 bậc","15,5 triệu bản thân, 6,2 triệu/người phụ thuộc; biểu thuế lũy tiến rút gọn còn 5 bậc","15 triệu bản thân, 5 triệu/người phụ thuộc; biểu thuế 5 bậc","13,5 triệu bản thân, 5,5 triệu/người phụ thuộc; biểu thuế 6 bậc"],a:1,
+   why:"Áp dụng từ kỳ tính thuế 2026, mức giảm trừ gia cảnh nâng lên 15,5 triệu/tháng (186 triệu/năm) cho bản thân và 6,2 triệu/tháng cho mỗi người phụ thuộc; biểu thuế lũy tiến rút từ 7 bậc xuống 5 bậc (5%, 10%, 20%, 30%, 35%).",
+   ex:"Lương 25tr, BH 2,5tr, 1 NPT: TNTT = 25 − 2,5 − 15,5 − 6,2 = 0,8tr → bậc 1 (5%) → thuế TNCN = 40.000đ/tháng."},
+  {tp:"tncn",q:"Nhân viên thử việc 2 tháng (HĐ dưới 3 tháng), nhận lương 8 triệu/tháng. Công ty phải khấu trừ thuế TNCN bao nhiêu nếu nhân viên KHÔNG làm cam kết 08/CK-TNCN?",
+   o:["Tính theo biểu lũy tiến 5 bậc","Khấu trừ 10% (800.000đ/tháng) trước khi chi trả","Không khấu trừ vì dưới mức giảm trừ bản thân 15,5 triệu","Khấu trừ 20%"],a:1,
+   why:"Cá nhân cư trú không ký HĐLĐ hoặc ký HĐ dưới 3 tháng có mức chi trả từ 2 triệu đồng/lần trở lên phải khấu trừ 10% tại nguồn, trừ khi đủ điều kiện làm bản cam kết 08/CK-TNCN.",
+   ex:"Thử việc tháng 1 nhận 8tr chưa có cam kết 08 → công ty khấu trừ 800.000đ, chi trả 7.200.000đ và cấp chứng từ khấu trừ thuế điện tử."},
+  {tp:"tncn",q:"Điều kiện để nhân viên ký HĐLĐ dưới 3 tháng được làm Cam kết 08/CK-TNCN (tạm chưa khấu trừ 10%) là gì?",
+   o:["Chỉ cần nhân viên xin công ty là được","Có MST tại thời điểm cam kết, chỉ có duy nhất nguồn thu nhập tại công ty này trong năm và ước tính thu nhập sau giảm trừ chưa đến mức nộp thuế","Có thu nhập dưới 10 triệu/tháng ở bất kỳ số lượng công ty nào","Chỉ áp dụng cho sinh viên thực tập"],a:1,
+   why:"Cam kết 08 giúp người thu nhập thấp không bị tạm giữ 10% rồi chờ hoàn thuế cuối năm, nhưng bắt buộc chỉ có 1 nguồn thu nhập và đã có MST.",
+   ex:"Cộng tác viên chỉ làm duy nhất tại Công ty X 3 tháng, tổng thu nhập cả năm 60tr (< 186tr giảm trừ), đã có MST → được làm mẫu 08/CK-TNCN."},
+  {tp:"tncn",q:"Khoản phụ cấp nào sau đây của người lao động được MIỄN tính thuế TNCN (nếu chi đúng mức quy định/quy chế)?",
+   o:["Tiền thưởng hiệu quả kinh doanh (KPI) hàng tháng","Phụ cấp ăn trưa/ăn giữa ca theo quy định, công tác phí, trang phục (bằng tiền trong mức khống chế 5 triệu/năm)","Toàn bộ tiền lương làm thêm giờ (gồm cả lương cơ bản)","Phụ cấp trách nhiệm quản lý"],a:1,
+   why:"Phụ cấp ăn ca, trang phục (bằng tiền ≤ 5tr/năm, hiện vật không khống chế), công tác phí theo quy chế được miễn TNCN. Riêng làm thêm giờ chỉ miễn PHẦN TRẢ CAO HƠN so với giờ thường.",
+   ex:"Lương giờ thường 100.000đ, tăng ca trả 150.000đ → 100.000đ vẫn chịu thuế, chỉ 50.000đ chênh lệch được miễn."},
+  {tp:"tncn",q:"Người lao động làm trọn năm tại Công ty A (HĐLĐ 12 tháng), có thêm thu nhập vãng lai tại Công ty B bình quân 8 triệu/tháng đã khấu trừ đủ 10%. Có được ủy quyền cho Công ty A quyết toán thuế TNCN không?",
+   o:["Được ủy quyền vì thu nhập vãng lai bình quân tháng không quá 10 triệu và đã khấu trừ 10%","Không bao giờ được ủy quyền nếu có từ 2 nguồn thu nhập","Chỉ được ủy quyền nếu thu nhập ở Công ty B dưới 2 triệu/tháng","Phải nhờ Công ty B quyết toán thay"],a:0,
+   why:"Cá nhân có 1 nơi HĐLĐ ≥ 3 tháng kèm thu nhập vãng lai bình quân tháng ≤ 10 triệu đã khấu trừ đủ 10% vẫn được ủy quyền quyết toán cho công ty chính (nếu không muốn quyết toán phần vãng lai).",
+   ex:"Anh Nam làm chính ở A và giảng dạy ở B tổng 60tr/năm (5tr/tháng ≤ 10tr), đã trừ 6tr thuế → được ủy quyền cho Công ty A quyết toán phần tại A."},
+
+  {tp:"tndn",q:"Theo Luật Thuế TNDN số 67/2025/QH15, thuế suất thuế TNDN đối với doanh nghiệp nhỏ và vừa được phân bậc thế nào?",
+   o:["Đồng loạt 20% cho mọi doanh nghiệp không phân biệt quy mô","15% nếu doanh thu năm trước ≤ 3 tỷ; 17% nếu trên 3 đến ≤ 50 tỷ; phổ thông 20%","10% cho mọi doanh nghiệp dưới 50 tỷ","18% cho sản xuất và 22% cho thương mại"],a:1,
+   why:"Luật Thuế TNDN 67/2025/QH15 áp dụng thuế suất hỗ trợ SME: 15% (DT năm trước ≤ 3 tỷ) và 17% (trên 3 tỷ đến ≤ 50 tỷ), ngoại trừ một số trường hợp công ty con/liên kết không đủ điều kiện.",
+   ex:"Công ty độc lập có DT năm trước 18 tỷ, năm nay TNTT 1 tỷ → thuế suất 17%, thuế TNDN = 170tr (tiết kiệm 30tr so với 20%)."},
+  {tp:"tndn",q:"Khoản chi nào sau đây KHÔNG được tính vào chi phí được trừ khi xác định thu nhập chịu thuế TNDN?",
+   o:["Lương nhân viên có HĐLĐ, chấm công, chứng từ chi trả","Khấu hao TSCĐ đúng khung phục vụ sản xuất kinh doanh","Tiền phạt vi phạm hành chính về thuế, phạt giao thông, tiền chậm nộp thuế","Chi phí quảng cáo trên nền tảng số có đủ hóa đơn/chứng từ thuế nhà thầu"],a:2,
+   why:"Tiền phạt vi phạm hành chính là chế tài pháp luật, không tạo ra doanh thu nên bị loại (chỉ tiêu B4 tờ khai 03/TNDN), khác với phạt vi phạm hợp đồng kinh tế giữa hai doanh nghiệp.",
+   ex:"Phạt nộp chậm tờ khai 12tr: vẫn ghi Nợ 811 / Có 112 theo sổ sách, nhưng cuối năm cộng lại 12tr vào chỉ tiêu B4."},
+  {tp:"tndn",q:"Doanh nghiệp có giao dịch liên kết. Tổng chi phí lãi vay thuần được trừ khi tính thuế TNDN bị khống chế tối đa bao nhiêu?",
+   o:["Không bị khống chế nếu có hợp đồng vay","Tối đa 30% EBITDA (lợi nhuận thuần HĐKD + lãi vay thuần + khấu hao)","Tối đa 50% vốn điều lệ","Tối đa 10% tổng doanh thu"],a:1,
+   why:"Quy định chống chuyển giá qua vốn vay mỏng. Phần lãi vay vượt trần 30% EBITDA bị loại trong kỳ nhưng được chuyển sang tối đa 5 năm tiếp theo.",
+   ex:"EBITDA = 2 tỷ → trần lãi vay = 600tr. Phát sinh lãi vay thuần 900tr → loại 300tr năm nay và theo dõi chuyển kỳ sau."},
+  {tp:"tndn",q:"Doanh nghiệp chưa góp đủ vốn điều lệ theo tiến độ cam kết nhưng lại vay ngân hàng để hoạt động. Chi phí lãi vay xử lý thế nào khi tính thuế TNDN?",
+   o:["Được trừ toàn bộ vì có chứng từ ngân hàng hợp lệ","Phần lãi vay tương ứng với phần vốn điều lệ còn thiếu KHÔNG được tính vào chi phí được trừ","Chỉ bị loại nếu vay cá nhân","Được trừ một nửa"],a:1,
+   why:"Chủ sở hữu chưa góp đủ vốn cam kết thì doanh nghiệp không được lấy lãi vay bù phần vốn thiếu để giảm thuế TNDN phải nộp.",
+   ex:"Cam kết 5 tỷ, mới góp 3 tỷ (thiếu 2 tỷ). Vay ngân hàng 4 tỷ lãi 400tr → phần lãi tương ứng 2 tỷ thiếu (200tr) bị loại."},
+  {tp:"tndn",q:"Lỗ phát sinh từ hoạt động sản xuất kinh doanh năm 2023 được chuyển lỗ tối đa bao nhiêu năm liên tiếp?",
+   o:["3 năm","5 năm kể từ năm tiếp sau năm phát sinh lỗ","7 năm","Không giới hạn thời gian"],a:1,
+   why:"Lỗ được chuyển liên tục vào thu nhập chịu thuế tối đa 5 năm kể từ năm tiếp sau năm phát sinh lỗ; quá 5 năm không chuyển hết sẽ mất quyền chuyển.",
+   ex:"Lỗ năm 2023 là 500tr được chuyển dần vào 2024–2028. Nếu hết 2028 mới chuyển 350tr thì 150tr còn lại không được mang sang 2029."},
+
+  {tp:"dc",q:"Tổng doanh thu trên các tờ khai thuế GTGT cả năm lệch với doanh thu trên tờ khai quyết toán thuế TNDN. Kế toán cần làm gì trước khi nộp báo cáo?",
+   o:["Tự sửa sổ sách cho hai bên bằng nhau dù không có chứng từ","Cứ nộp nguyên vì hai sắc thuế khác nhau nên lệch là bình thường","Lập bảng đối chiếu tìm nguyên nhân từng khoản chênh lệch kèm chứng từ; nếu phát hiện sai thì khai bổ sung","Bỏ qua, đợi cơ quan thuế hỏi rồi mới tìm"],a:2,
+   why:"Hệ thống thuế tự động quét chênh lệch hóa đơn – GTGT – TNDN. Chênh lệch hợp lý (TK 515, 711, thời điểm ghi nhận) phải có bảng giải trình kèm chứng từ; chênh lệch do sai sót phải điều chỉnh ngay.",
+   ex:"DT GTGT 12 tỷ, TNDN 12,4 tỷ. Bảng đối chiếu chỉ ra 0,4 tỷ lãi tiền gửi ngân hàng (TK 515) không kê GTGT → có sao kê chứng minh hợp lệ."},
+  {tp:"dc",q:"Cuối kỳ, số dư Nợ TK 133 trên Bảng cân đối tài khoản KHÔNG khớp với chỉ tiêu [43] trên tờ khai GTGT. Nguyên nhân thường gặp nhất là gì?",
+   o:["Do tỷ giá ngoại tệ thay đổi","Bỏ sót hạch toán hóa đơn, nhầm kỳ, hóa đơn không đủ điều kiện khấu trừ vẫn treo trên TK 133, hoặc quên bút toán kết chuyển Nợ 3331/Có 133","Do công ty chưa nộp tiền thuế TNDN","Do chưa tính khấu hao TSCĐ"],a:1,
+   why:"TK 133 trên sổ cái và chỉ tiêu [43] tờ khai cùng phản ánh thuế GTGT còn được khấu trừ. Vênh số chứng tỏ sổ kế toán và báo cáo thuế đang sai lệch.",
+   ex:"Chỉ tiêu [43] là 45tr nhưng dư Nợ 133 là 52tr (lệch 7tr). Rà ra 1 hóa đơn 77tr trả tiền mặt bị loại trên tờ khai nhưng kế toán quên kết chuyển 7tr ra khỏi TK 133."},
+  {tp:"dc",q:"Quỹ tiền mặt (TK 111) bị âm ở nhiều ngày trong tháng 8, dù số dư 31/12 vẫn dương. Tình trạng này gây rủi ro gì?",
+   o:["Không sao miễn là số dư ngày 31/12 dương","Rủi ro nghiêm trọng: thực tế quỹ không thể âm, dễ bị nghi ngờ bỏ ngoài sổ doanh thu hoặc lập khống chứng từ chi","Chỉ cần làm bút toán vay tiền mặt cuối năm là hết","Chỉ ảnh hưởng ngân hàng, thuế không quan tâm"],a:1,
+   why:"Két không có tiền thì không thể chi ra (TK 111 không bao giờ được âm tức thời). Âm quỹ giữa kỳ là dấu hiệu đỏ trong thanh tra thuế.",
+   ex:"15/08 quỹ tồn 20tr nhưng chi 50tr → âm 30tr đến 20/08. Phải rà soát chứng từ gốc xem ghi nhầm ngày hay sếp có ứng tiền (hợp đồng mượn tiền không lãi)."},
+  {tp:"dc",q:"Tài khoản 156 (Hàng hóa) bị âm kho tại một mã hàng cụ thể trong kỳ. Rủi ro lớn nhất khi quyết toán thuế là gì?",
+   o:["Không có rủi ro vì giá vốn sẽ tự cân lại","Bị nghi ngờ xuất hóa đơn khống hoặc mua hàng trôi nổi không hóa đơn; có thể bị loại giá vốn hoặc ấn định thuế","Được giảm thuế TNDN","Chỉ cần sửa tồn đầu kỳ tăng lên"],a:1,
+   why:"Không có hàng mà đã xuất bán là dấu hiệu điển hình xuất hóa đơn không có hàng thật hoặc hàng về trước hóa đơn về sau chưa xử lý đúng.",
+   ex:"Xuất bán 100 áo mã A ngày 05/04 nhưng hóa đơn nhập ngày 10/04 → âm kho 5 ngày. Cần lưu phiếu nhập kho thực tế, biên bản giao hàng để giải trình."},
+
+  {tp:"bctc",q:"Thông tư 99/2025/TT-BTC hướng dẫn Chế độ kế toán doanh nghiệp có hiệu lực từ 01/01/2026 thay thế văn bản nào?",
+   o:["Thông tư 133/2016/TT-BTC","Thông tư 200/2014/TT-BTC","Thông tư 78/2021/TT-BTC","Thông tư 111/2013/TT-BTC"],a:1,
+   why:"Bộ Tài chính ban hành TT 99/2025/TT-BTC áp dụng từ 01/01/2026 thay thế TT 200/2014/TT-BTC, tăng tính chủ động biểu mẫu và tiệm cận chuẩn mực quốc tế.",
+   ex:"Từ kỳ kế toán 2026, doanh nghiệp thuộc phạm vi áp dụng cập nhật hệ thống tài khoản, chứng từ, BCTC theo TT 99/2025/TT-BTC."},
+  {tp:"bctc",q:"Công ty có năm tài chính trùng năm dương lịch. Hạn nộp Bộ BCTC năm và Hồ sơ quyết toán thuế TNDN năm chậm nhất là ngày nào?",
+   o:["Ngày 31/01 năm sau","Ngày cuối cùng của tháng thứ 3 kể từ ngày kết thúc năm dương lịch (ngày thứ 90 — 30 hoặc 31/03)","Ngày 30/04 năm sau","Ngày 30/06 năm sau"],a:1,
+   why:"Hạn nộp BCTC năm và quyết toán TNDN/TNCN của tổ chức chậm nhất là ngày cuối tháng thứ 3 (ngày thứ 90) sau khi kết thúc năm tài chính.",
+   ex:"Năm 2026 kết thúc 31/12/2026 → hạn chót nộp BCTC và Quyết toán thuế là 31/03/2027."},
+  {tp:"bctc",q:"Dịch vụ tư vấn hoàn thành 100% và nghiệm thu trong tháng 12/2026 nhưng tháng 01/2027 khách mới thanh toán. Theo cơ sở dồn tích, doanh thu ghi nhận năm nào?",
+   o:["Năm 2027 khi tiền về ngân hàng","Năm 2026 (kỳ phát sinh và hoàn thành nghĩa vụ)","Chia đôi 50/50 giữa hai năm","Tùy chọn năm nào có lợi thuế"],a:1,
+   why:"Cơ sở dồn tích yêu cầu ghi nhận doanh thu, chi phí đúng kỳ phát sinh thực tế, không phụ thuộc thời điểm thực thu/thực chi tiền.",
+   ex:"Nghiệm thu 29/12/2026 trị giá 300tr → ghi Nợ 131 / Có 511 năm 2026; tháng 01/2027 thu tiền ghi Nợ 112 / Có 131."},
+  {tp:"bctc",q:"Báo cáo tài chính năm của doanh nghiệp bắt buộc gồm những báo cáo chính nào?",
+   o:["Chỉ cần Bảng CĐKT và Tờ khai GTGT","Báo cáo tình hình tài chính (Bảng CĐKT), Báo cáo KQKD, Báo cáo lưu chuyển tiền tệ và Bản thuyết minh BCTC","Chỉ cần Báo cáo lãi lỗ và Sổ quỹ tiền mặt","Bảng lương và Bảng kê hóa đơn"],a:1,
+   why:"Mỗi báo cáo phản ánh một góc độ: tài sản/nguồn vốn (CĐKT), sinh lời (KQKD), dòng tiền thực (LCTT) và chi tiết giải trình (Thuyết minh).",
+   ex:"DN lãi 3 tỷ trên KQKD nhưng LCTT kinh doanh âm sâu vì nợ phải thu phình to — đọc đủ bộ 4 báo cáo mới phát hiện rủi ro thanh khoản."},
+  {tp:"bctc",q:"Khoản phải thu khách hàng A trị giá 500 triệu quá hạn 8 tháng. Tỷ lệ trích lập dự phòng nợ phải thu khó đòi hợp lệ thuế TNDN là?",
+   o:["Trích lập ngay 100% (500 triệu)","Trích 30% (150 triệu) khi có đủ hồ sơ chứng minh nợ quá hạn (hợp đồng, đối chiếu công nợ, văn bản đòi nợ)","Không bao giờ được trích lập khi tính thuế","Tùy sếp duyệt bao nhiêu cũng được"],a:1,
+   why:"Dự phòng nợ phải thu khó đòi phải tuân thủ đúng tỷ lệ tuổi nợ (6 tháng–<1 năm: 30%; 1–<2 năm: 50%; 2–<3 năm: 70%; ≥3 năm: 100%) kèm hồ sơ đối chiếu, đôn đốc nợ.",
+   ex:"500tr × 30% = 150tr. Nếu tự trích 250tr thì 100tr vượt mức bị loại khỏi chi phí được trừ TNDN."},
+
+  {tp:"cqt",q:"Cơ quan thuế gửi thông báo yêu cầu giải trình chênh lệch giữa tờ khai GTGT và hóa đơn điện tử. Cách xử lý chuẩn nghiệp vụ là gì?",
+   o:["Bỏ qua vì chưa có quyết định thanh tra","Gọi điện giải thích miệng với cán bộ thuế","Rà soát sổ sách, gửi văn bản giải trình đúng hạn kèm bảng đối chiếu và chứng từ; nếu sai thì chủ động khai bổ sung","Sửa sổ sách nội bộ cho khớp rồi mới trả lời"],a:2,
+   why:"Giải trình bằng văn bản đúng hạn có giá trị pháp lý giúp khép hồ sơ rủi ro, tránh bị nâng cấp thành kiểm tra tại trụ sở.",
+   ex:"Thông báo hỏi lệch 250tr trong 10 ngày làm việc → nộp công văn qua Thuế điện tử kèm bảng kê hóa đơn điều chỉnh giảm/hàng trả lại."},
+  {tp:"cqt",q:"Khi nhận Quyết định kiểm tra thuế tại trụ sở (quyết toán 3 năm), kế toán trưởng cần chuẩn bị hồ sơ theo cách nào?",
+   o:["Đưa toàn bộ thùng chứng từ lộn xộn cho đoàn tự tìm","Sắp xếp theo từng năm & sắc thuế: tờ khai, BCTC, sổ chi tiết, bảng đối chiếu, chứng từ gốc kèm hợp đồng/thanh toán; tự rà soát rủi ro trước","Chỉ in Bảng CĐKT và KQKD","Chờ đoàn hỏi đến đâu mới đi tìm đến đó"],a:1,
+   why:"Hồ sơ có bảng tổng hợp đối chiếu thể hiện sự minh bạch, giúp đoàn làm việc nhanh và giảm khả năng bị soi mở rộng.",
+   ex:"Chuẩn bị 1 cuốn tóm tắt 2023–2025: đối chiếu DT GTGT–TNDN, tổng hợp lương/TNCN, bảng TSCĐ, top hóa đơn lớn kèm hợp đồng & UNC."},
+  {tp:"cqt",q:"Khi đoàn kiểm tra lập Biên bản kiểm tra thuế, nếu doanh nghiệp KHÔNG đồng ý với một khoản bị loại chi phí, doanh nghiệp có quyền gì?",
+   o:["Bắt buộc ký đồng ý hoàn toàn","Ghi rõ ý kiến bảo lưu (kèm căn cứ pháp lý và chứng từ) ngay trong Biên bản trước khi ký và thực hiện quyền khiếu nại","Tuyệt đối không ký biên bản và đóng cửa","Xé biên bản yêu cầu làm lại"],a:1,
+   why:"Luật Quản lý thuế đảm bảo quyền giải trình, bảo lưu ý kiến và khiếu nại hợp pháp của người nộp thuế.",
+   ex:"Đoàn định loại 150tr tiền thuê kho nhưng DN đủ hợp đồng, hóa đơn, UNC → ghi rõ ý kiến bảo lưu kèm điều khoản luật vào biên bản."},
+
+  {tp:"thucchien",q:"Một DN lãi kế toán 2 tỷ nhưng cuối năm tài khoản chỉ còn 50 triệu, thiếu tiền trả lương Tết. Nguyên nhân phổ biến nhất là gì?",
+   o:["Kế toán chắc chắn tính sai báo cáo lãi lỗ","Lợi nhuận bị 'giam' ở công nợ phải thu (TK 131), hàng tồn kho (TK 156) hoặc đã chi mua TSCĐ / trả gốc vay","Do nộp thuế GTGT quá nhiều","Do chưa trích khấu hao"],a:1,
+   why:"Lợi nhuận tính theo cơ sở dồn tích, còn tiền mặt phản ánh dòng tiền thực thu chi.",
+   ex:"Bán 10 tỷ, giá vốn 8 tỷ (lãi 2 tỷ) nhưng khách còn nợ 3 tỷ trong khi đã trả hết 8 tỷ cho NCC → lãi 2 tỷ nhưng tiền mặt âm 1 tỷ."},
+  {tp:"thucchien",q:"Tối ưu thuế (Tax Planning) khác Trốn thuế (Tax Evasion) ở điểm bản chất nào?",
+   o:["Giống nhau vì đều giảm tiền thuế","Tối ưu thuế tận dụng hợp pháp quy định, ưu đãi, chứng từ hợp lệ; Trốn thuế là gian lận (hóa đơn khống, giấu doanh thu, khai sai)","Tối ưu thuế chỉ dành cho tập đoàn lớn","Trốn thuế chỉ bị phạt tiền hành chính"],a:1,
+   why:"Kế toán giỏi giúp DN tối ưu bền vững bằng quy chế, chứng từ chuẩn và ưu đãi luật định — không dùng hóa đơn khống dẫn tới rủi ro hình sự.",
+   ex:"Đưa rõ điều kiện thưởng, phụ cấp ăn ca, trang phục, công tác phí vào Quy chế tài chính & HĐLĐ để vừa hợp lệ TNDN vừa tối ưu TNCN."},
+  {tp:"thucchien",q:"Thời hạn lưu trữ tối thiểu đối với hóa đơn, chứng từ gốc, sổ cái, BCTC dùng trực tiếp ghi sổ theo Luật Kế toán là bao lâu?",
+   o:["2 năm","5 năm","10 năm","1 năm sau khi nộp BCTC"],a:2,
+   why:"Tài liệu dùng trực tiếp ghi sổ và lập BCTC bắt buộc lưu trữ tối thiểu 10 năm để phục vụ kiểm tra thuế và đối chiếu pháp lý.",
+   ex:"File XML + PDF hóa đơn, hợp đồng, phiếu thu chi năm 2026 phải sao lưu an toàn tối thiểu đến hết năm 2036."},
+  {tp:"thucchien",q:"Công ty mua phần mềm nước ngoài (hoặc chạy quảng cáo quốc tế) từ NCC không có cơ sở thường trú và chưa đăng ký nộp thuế tại VN. Nghĩa vụ thuế nào cần kiểm tra?",
+   o:["Không cần kê khai gì thêm","Thuế Nhà thầu nước ngoài (FCT gồm GTGT + TNDN) nếu NCC nước ngoài chưa trực tiếp đăng ký nộp thuế tại Cổng TTĐT ngành thuế VN","Thuế xuất nhập khẩu","Thuế tiêu thụ đặc biệt"],a:1,
+   why:"DN Việt Nam phải khấu trừ, nộp thay Thuế Nhà thầu khi mua dịch vụ từ tổ chức nước ngoài chưa tự đăng ký nộp thuế tại VN.",
+   ex:"Trả 100tr mua SaaS của startup Singapore chưa có MST tại VN → kê khai nộp mẫu 01/NTNN kèm chứng từ không dùng tiền mặt."},
+
+  {tp:"pv",q:"[Phỏng vấn kinh điển] Nếu Giám đốc yêu cầu mua hóa đơn khống hoặc bỏ ngoài sổ doanh thu để giảm thuế, câu trả lời ghi điểm nhất với nhà tuyển dụng là gì?",
+   o:["Đồng ý làm ngay vì sếp trả lương","Từ chối thẳng thừng và dọa báo cơ quan thuế","Phân tích rõ rủi ro pháp lý (truy thu, phạt 1–3 lần, trách nhiệm hình sự), đồng thời đề xuất tối ưu thuế hợp pháp qua rà soát chi phí thực tế, quy chế lương và ưu đãi luật định","Im lặng nhận việc rồi không làm"],a:2,
+   why:"Nhà tuyển dụng kiểm tra đạo đức nghề nghiệp, bản lĩnh và tư duy bảo vệ chủ doanh nghiệp bằng giải pháp hợp pháp.",
+   ex:"Mẫu trả lời: 'Hệ thống HĐĐT đối chiếu tự động nên hóa đơn khống rất rủi ro cho chính anh/chị. Em xin rà soát chi phí thực tế thiếu chứng từ và xây quy chế phúc lợi để giảm thuế hợp pháp.'"},
+  {tp:"pv",q:"[Phỏng vấn] Khác nhau cơ bản giữa 'Chi phí kế toán' và 'Chi phí được trừ khi tính thuế TNDN' là gì?",
+   o:["Hai khái niệm luôn bằng nhau tuyệt đối","Chi phí kế toán ghi mọi khoản thực chi hoạt động DN (kể cả phạt/thiếu hóa đơn); Chi phí được trừ về thuế chỉ gồm khoản đáp ứng đủ điều kiện luật thuế TNDN","Chi phí thuế luôn lớn hơn chi phí kế toán","Chi phí kế toán chỉ tính tiền mặt"],a:1,
+   why:"Sổ sách phản ánh lãi lỗ thật của DN; khi quyết toán TNDN mới tách và điều chỉnh loại các khoản không đủ điều kiện thuế.",
+   ex:"Tiếp khách mất hóa đơn 5tr + phạt thuế 3tr → vẫn ghi đủ 8tr chi phí kế toán để khớp tiền mặt, cuối năm loại 8tr tại chỉ tiêu B4."},
+  {tp:"pv",q:"[Phỏng vấn] Khi tiếp nhận sổ sách từ kế toán cũ bàn giao, 3 việc đầu tiên bạn cần kiểm tra ngay là gì?",
+   o:["Chỉ đổi mật khẩu phần mềm và token","(1) Biên bản bàn giao, token, tài khoản & tờ khai trên Thuế điện tử; (2) Số dư đầu kỳ TK 111, 112, 131, 331, 133, 333, 156 khớp BCTC; (3) Nợ thuế & thông báo CQT tồn đọng","Xóa dữ liệu cũ làm lại từ đầu","Chờ cuối năm lập BCTC mới kiểm tra"],a:1,
+   why:"Khoanh vùng trách nhiệm ngay tuần đầu giúp kế toán mới không bị 'gánh oan' sai sót tồn đọng từ giai đoạn trước.",
+   ex:"Kiểm tra trang Thuế điện tử thấy thiếu tờ khai TNCN quý IV năm trước → lập tức báo cáo Giám đốc bằng văn bản để xử lý."},
+  {tp:"pv",q:"[Phỏng vấn] Mua tài sản 28 triệu đồng (chưa VAT 10%, công ty khấu trừ thuế) được ghi nhận là TSCĐ (TK 211) hay CCDC (TK 242)?",
+   o:["Cứ máy móc là đưa vào TSCĐ (TK 211)","Ghi nhận CCDC (TK 242) phân bổ tối đa 3 năm vì nguyên giá 28tr < 30tr","Đưa vào TSCĐ nếu dùng trên 1 năm","Đưa thẳng toàn bộ vào chi phí ngay tháng mua"],a:1,
+   why:"Điều kiện TSCĐ yêu cầu nguyên giá ≥ 30 triệu và dùng > 1 năm. Nếu công ty khấu trừ thuế, nguyên giá là giá chưa VAT (28tr < 30tr) nên là CCDC.",
+   ex:"Nếu công ty không chịu thuế / phương pháp trực tiếp → VAT 2,8tr cộng vào nguyên giá thành 30,8tr (≥ 30tr) → ghi nhận TSCĐ!"},
+  {tp:"pv",q:"[Phỏng vấn] Khách chuyển khoản cọc 50% mua hàng hóa giao tháng sau. Kế toán hạch toán thế nào và có ghi nhận doanh thu ngay không?",
+   o:["Ghi doanh thu TK 511 và xuất hóa đơn ngay","Ghi Nợ 112 / Có 131 (người mua trả tiền trước); CHƯA ghi doanh thu cho tới khi bàn giao hàng (lưu ý riêng dịch vụ thu tiền trước phải xuất hóa đơn khi thu tiền)","Ghi vào thu nhập khác TK 711","Treo vào TK 111"],a:1,
+   why:"Tiền cọc hàng hóa chưa chuyển giao quyền sở hữu nên chưa phát sinh doanh thu. Riêng cung cấp dịch vụ thu tiền trước phải chú ý xuất hóa đơn theo thời điểm thu tiền.",
+   ex:"Nhận cọc 100tr đơn bàn ghế giao tháng sau → Nợ 112 / Có 131: 100tr. Giao hàng xong mới xuất hóa đơn và ghi Có 511, Có 3331."},
+  {tp:"pv",q:"[Phỏng vấn] Hàng bán bị khách trả lại do lỗi kỹ thuật (đã xuất hóa đơn tháng trước). Quy trình chuẩn là gì?",
+   o:["Chỉ cần chuyển khoản trả lại tiền cho khách","Lập biên bản thỏa thuận trả hàng; lập hóa đơn điều chỉnh giảm/thay thế (hoặc bên mua xuất hóa đơn trả hàng theo thỏa thuận đúng NĐ 123/NĐ 70), giảm DT (TK 5212), giảm VAT và nhập lại kho","Xóa hóa đơn cũ là xong","Đưa thẳng vào chi phí tiếp khách"],a:1,
+   why:"Phải có biên bản gốc và hóa đơn xử lý sai sót/trả hàng hợp lệ mới được cơ quan thuế chấp nhận giảm doanh thu và VAT đầu ra.",
+   ex:"Trả lại 2 máy lỗi giá 10tr/máy (VAT 10%) → xuất hóa đơn điều chỉnh giảm 20tr + 2tr VAT, ghi Nợ 5212: 20tr, Nợ 3331: 2tr / Có 131: 22tr và nhập kho lại."}
+];
+
+/* ===== 220 CÂU TÌNH HUỐNG TÍNH TOÁN & NGHIỆP VỤ MỞ RỘNG ===== */
+const fmt = n => Math.round(n).toLocaleString("vi-VN");
+const fmtTr = n => Number(n.toFixed(2)).toLocaleString("vi-VN") + " triệu";
+const fmtD = n => fmt(Math.round(n)) + "đ";
+
+function buildOptions(correctStr, wrongList) {
+  const seen = new Set([correctStr]);
+  const opts = [correctStr];
+  for (const w of wrongList) {
+    if (opts.length >= 4) break;
+    if (w && !seen.has(w)) { seen.add(w); opts.push(w); }
+  }
+  let p = 1;
+  while (opts.length < 4) {
+    const f = "Không đủ dữ kiện để xác định (" + p++ + ")";
+    if (!seen.has(f)) { seen.add(f); opts.push(f); }
+  }
+  return { o: opts, a: 0 };
+}
+
+function calcTNCN2026(tntt) {
+  if (tntt <= 0) return 0;
+  if (tntt <= 10) return tntt * 0.05;
+  if (tntt <= 30) return tntt * 0.10 - 0.5;
+  if (tntt <= 60) return tntt * 0.20 - 3.5;
+  if (tntt <= 100) return tntt * 0.30 - 9.5;
+  return tntt * 0.35 - 14.5;
+}
+
+function generateDynamicQuestions() {
+  const list = [];
+
+  // 1. 30 câu GTGT
+  [[120,80,10],[150,170,15],[200,140,25],[95,110,20],[310,240,30],[180,210,0],[260,190,40],[75,90,15],[420,350,50],[135,160,10],
+   [280,220,35],[90,125,20],[500,410,60],[165,180,25],[230,175,15],[110,145,10],[340,290,20],[85,70,25],[460,380,45],[195,220,30],
+   [275,210,15],[140,165,20],[390,320,40],[105,130,15],[520,450,30],[215,240,25],[170,120,20],[305,330,15],[440,360,55],[125,150,35]]
+  .forEach(([out,inp,prev],i)=>{
+    const diff = out - (inp + prev);
+    const per = i%2===0 ? `Tháng ${(i%12)+1}` : `Quý ${(i%4)+1}`;
+    let ans,wrongs,why,ex;
+    if (diff>0){
+      ans=`Phải nộp thuế GTGT ${diff} triệu đồng`;
+      wrongs=[`Phải nộp thuế GTGT ${out-inp>0?out-inp:out} triệu đồng`,`Không phải nộp; còn ${diff} triệu chuyển kỳ sau`,`Phải nộp thuế GTGT ${out} triệu đồng`,`Phải nộp thuế GTGT ${diff+prev+10} triệu đồng`];
+      why="GTGT phải nộp = Đầu ra − (Đầu vào khấu trừ + Dư kỳ trước chuyển sang). Kết quả dương là số thuế phải nộp ngân sách.";
+      ex=`${out} − (${inp} + ${prev}) = ${diff} triệu đồng phải nộp.`;
+    } else if (diff<0){
+      const c=-diff;
+      ans=`Không phải nộp; còn ${c} triệu chuyển sang kỳ sau khấu trừ tiếp`;
+      wrongs=[`Phải nộp thuế GTGT ${c} triệu đồng`,`Được tự động hoàn ngay ${c} triệu đồng`,`Không phải nộp; còn ${c+15} triệu chuyển kỳ sau`,`Phải nộp thuế GTGT ${out} triệu đồng`];
+      why="Kết quả âm được ghi vào chỉ tiêu [43] chuyển kỳ sau khấu trừ tiếp, không tự động hoàn trừ khi đủ điều kiện hoàn luật định.";
+      ex=`${out} − (${inp} + ${prev}) = −${c} triệu → mang ${c} triệu sang chỉ tiêu [22] kỳ sau.`;
+    } else {
+      ans="Số thuế GTGT phải nộp bằng 0 đồng và không còn số dư chuyển kỳ sau";
+      wrongs=[`Phải nộp ${prev} triệu`,`Còn khấu trừ ${prev} triệu`,`Phải nộp ${out} triệu`];
+      why="Đầu ra bằng đúng tổng đầu vào cộng dư kỳ trước nên nghĩa vụ nộp bằng 0.";
+      ex=`${out} − (${inp} + ${prev}) = 0 triệu đồng.`;
+    }
+    list.push({tp:"gtgt",src:"ext",q:`${per}: Thuế GTGT đầu ra ${out} triệu; đầu vào được khấu trừ trong kỳ ${inp} triệu; dư khấu trừ kỳ trước chuyển sang ${prev} triệu. Kết quả trên tờ khai là?`,...buildOptions(ans,wrongs),why,ex});
+  });
+
+  // 2. 25 câu Hóa đơn ngưỡng 5 triệu
+  const items=["máy in văn phòng","bộ bàn ghế họp","dịch vụ sửa điều hòa","văn phòng phẩm","màn hình máy tính","dịch vụ vận chuyển hàng","thiết bị mạng","ghế công thái học","linh kiện máy móc","dịch vụ bảo trì phần mềm","tủ hồ sơ sắt","máy chấm công","in ấn catalogue","camera kho","máy hủy tài liệu","dịch vụ vệ sinh công nghiệp","bộ lưu điện UPS","đào tạo nội bộ","bảng tương tác","máy quét mã vạch","thuê xe công tác","đồ bảo hộ lao động","máy lọc nước","bộ phát Wifi DN","thiết kế bao bì"];
+  const gList=[3.3,4.4,5.5,6.6,7.7,8.8,9.9,11,13.2,16.5,2.2,4.95,5.5,6.6,8.8,12.1,14.3,3.85,7.7,9.9,15.4,4.4,6.6,18.7,22];
+  items.forEach((it,i)=>{
+    const g=gList[i],isCash=i%3!==2,vat=Math.round((g*1e6)/11),over5=g>=5;
+    let ans,wrongs,why,ex;
+    if(over5&&isCash){
+      ans=`Không được khấu trừ ${fmtD(vat)} vì hóa đơn từ 5 triệu trở lên phải thanh toán không dùng tiền mặt`;
+      wrongs=[`Được khấu trừ đủ ${fmtD(vat)} vì dưới 20 triệu`,`Chỉ được khấu trừ 50% là ${fmtD(vat/2)}`,`Được khấu trừ đủ ${fmtD(vat)} nếu có phiếu thu`];
+      why="Từ 01/7/2025 (Luật GTGT 2024 & NĐ 181/2025), ngưỡng bắt buộc thanh toán không dùng tiền mặt là TỪ 5 TRIỆU ĐỒNG (đã gồm VAT).";
+      ex=`VAT = ${fmtTr(g)} / 1,1 × 10% = ${fmtD(vat)}. Trả tiền mặt mất quyền khấu trừ khoản này.`;
+    } else if(!over5&&isCash){
+      ans=`Được khấu trừ đủ ${fmtD(vat)} nếu có hóa đơn điện tử hợp pháp phục vụ SXKD`;
+      wrongs=[`Không được khấu trừ vì mọi hóa đơn tiền mặt đều bị loại`,`Chỉ được khấu trừ 50% là ${fmtD(vat/2)}`,`Được khấu trừ ${fmtD(Math.round(g*1e5))}`];
+      why="Hóa đơn dưới 5 triệu (không tách lẻ cùng ngày cùng NCC đạt từ 5 triệu) vẫn được thanh toán tiền mặt và khấu trừ GTGT.";
+      ex=`Giá chưa thuế = ${fmtD(Math.round(g*1e6/1.1))}, VAT = ${fmtD(vat)}. Vì ${fmtTr(g)} < 5 triệu nên hợp lệ.`;
+    } else {
+      ans=`Được khấu trừ đủ ${fmtD(vat)} vì đáp ứng chứng từ thanh toán không dùng tiền mặt`;
+      wrongs=[`Không được khấu trừ vì thiếu đối chiếu công nợ`,`Được khấu trừ ${fmtD(Math.round(g*1e5))} (10% tổng tiền)`,`Chỉ được khấu trừ 80% là ${fmtD(Math.round(vat*0.8))}`];
+      why="Có HĐĐT hợp lệ phục vụ hoạt động chịu thuế và chứng từ chuyển khoản từ TK công ty sang TK bên bán thì khấu trừ đủ VAT.";
+      ex=`VAT trong giá đã gồm thuế = ${fmtD(g*1e6)} / 1,1 × 10% = ${fmtD(vat)}.`;
+    }
+    list.push({tp:"hd",src:"ext",q:`Công ty mua ${it} có HĐĐT hợp lệ tổng thanh toán ${fmtTr(g)} (đã gồm VAT 10%), thanh toán bằng ${isCash?"tiền mặt":"chuyển khoản từ TK công ty"}. Thuế GTGT đầu vào xử lý thế nào?`,...buildOptions(ans,wrongs),why,ex});
+  });
+
+  // 3. 25 câu TNCN lũy tiến 2026
+  [[25,2.5,0],[28,2.8,0],[30,3,0],[32,3.2,1],[35,3.5,1],[38,3.8,1],[42,4,1],[45,4.2,1],[48,4.2,2],[50,4.5,1],
+   [52,4.5,2],[55,4.5,0],[58,4.5,1],[60,4.5,2],[65,4.5,1],[70,4.5,2],[75,4.5,1],[80,4.5,2],[36,3.6,0],[44,4.2,0],
+   [27,2.7,1],[33,3.3,0],[62,4.5,0],[85,4.5,1],[90,4.5,2]]
+  .forEach(([g,bh,npt])=>{
+    const tntt=Number((g-bh-15.5-npt*6.2).toFixed(2));
+    const taxVnd=Math.round(calcTNCN2026(tntt)*1e6);
+    const w1=Math.round(calcTNCN2026(g-15.5-npt*6.2)*1e6);
+    const w2=Math.round(calcTNCN2026(g-bh-15.5)*1e6);
+    const w3=Math.round((tntt>10?tntt*(tntt<=30?0.1:tntt<=60?0.2:0.3):(tntt+4)*0.05)*1e6);
+    list.push({
+      tp:"tncn",src:"ext",
+      q:`Năm 2026, nhân viên chính thức có thu nhập chịu thuế ${g} triệu/tháng, đóng BH bắt buộc ${bh} triệu, ${npt} người phụ thuộc đã đăng ký. Thuế TNCN tháng là bao nhiêu?`,
+      ...buildOptions(fmtD(taxVnd),[fmtD(w1),fmtD(w3),fmtD(w2!==taxVnd?w2:taxVnd+500000),fmtD(taxVnd+350000),fmtD(taxVnd+200000)]),
+      why:"Kỳ tính thuế 2026: TNTT = Thu nhập chịu thuế − BH bắt buộc − 15,5tr (bản thân) − 6,2tr × NPT. Áp biểu 5 bậc: ≤10tr (5%), 10–30tr (10% − 0,5), 30–60tr (20% − 3,5), 60–100tr (30% − 9,5), >100tr (35% − 14,5).",
+      ex:tntt<=0?`TNTT = ${g} − ${bh} − 15,5 − ${npt}×6,2 = ${tntt}tr ≤ 0 → 0đ.`
+        :`TNTT = ${g} − ${bh} − 15,5 − ${npt}×6,2 = ${tntt}tr → Thuế TNCN = ${fmtD(taxVnd)}.`
+    });
+  });
+
+  // 4. 20 câu TNCN vãng lai 10%
+  const vlRoles=["cộng tác viên viết bài","nhân viên thử việc 2 tháng","chuyên gia đào tạo ngắn hạn","cộng tác viên thiết kế","lao động thời vụ đóng gói"];
+  [1.5,1.8,2,2.5,3,3.5,4,4.5,5,5.5,6,6.5,7,7.5,8,9,10,12,14,1.9].forEach((amt,i)=>{
+    const tax=amt>=2?Math.round(amt*1e5):0,net=Math.round(amt*1e6)-tax;
+    const ans=amt>=2?`Khấu trừ 10% = ${fmtD(tax)}, chi trả thực nhận ${fmtD(net)}`:`Không khấu trừ thuế (0đ), chi trả đủ ${fmtD(amt*1e6)} vì dưới 2 triệu đồng/lần`;
+    const wrongs=amt>=2
+      ?[`Không khấu trừ (0đ) vì thấp hơn mức 15,5 triệu`,`Khấu trừ 5% = ${fmtD(tax/2)}, chi trả ${fmtD(amt*1e6-tax/2)}`,`Khấu trừ 20% = ${fmtD(tax*2)}, chi trả ${fmtD(amt*1e6-tax*2)}`]
+      :[`Khấu trừ 10% = ${fmtD(amt*1e5)}, chi trả ${fmtD(amt*9e5)}`,`Khấu trừ 5% = ${fmtD(amt*5e4)}`,`Khấu trừ 20% = ${fmtD(amt*2e5)}`];
+    list.push({
+      tp:"tncn",src:"ext",
+      q:`Chi trả thù lao ${fmtTr(amt)} cho 1 ${vlRoles[i%vlRoles.length]} (cá nhân cư trú, HĐ < 3 tháng, không cam kết 08/CK-TNCN). Khấu trừ TNCN thế nào?`,
+      ...buildOptions(ans,wrongs),
+      why:"Cá nhân cư trú không ký HĐLĐ hoặc HĐ dưới 3 tháng chi trả TỪ 2 TRIỆU/LẦN trở lên phải khấu trừ 10% tại nguồn (nếu không có cam kết 08 hợp lệ).",
+      ex:amt>=2?`10% × ${fmtD(amt*1e6)} = ${fmtD(tax)}; trả thực nhận ${fmtD(net)}.`:`${fmtTr(amt)} < 2 triệu/lần nên chưa đến ngưỡng khấu trừ 10%.`
+    });
+  });
+
+  // 5. 30 câu TNDN (Luật 67/2025: 15/17/20)
+  [[2.5,2.8,2.2,0.1],[1.8,2.4,1.9,0.2],[2.9,3,2.3,0.15],[2,2.5,2,0.1],[2.7,2.6,2.1,0.25],[12,15,13,0.4],[25,28,25,0.5],[40,42,38,1],[8,10,8.5,0.3],[35,36,32,0.8],
+   [18,20,17.5,0.5],[48,45,41,0.6],[6,7.5,6.2,0.2],[22,24,21,0.4],[30,32,29,0.5],[60,65,58,1],[80,90,82,2],[120,130,118,3],[55,58,52,1.5],[75,80,72,2],
+   [100,110,98,2.5],[95,100,90,1],[150,160,145,5],[68,70,63,1.2],[85,88,80,1.5],[2.2,2.6,2.1,0.1],[15,18,16,0.5],[45,48,44,0.8],[70,72,65,1],[110,115,104,2]]
+  .forEach(([prevRev,rev,cost,nonDed])=>{
+    const rate=prevRev<=3?0.15:prevRev<=50?0.17:0.20,pct=Math.round(rate*100);
+    const lnkt=Number((rev-cost).toFixed(2)),tntt=Number((lnkt+nonDed).toFixed(2));
+    const tax=Math.round(tntt*rate*1e9),wNoAdd=Math.round(lnkt*rate*1e9);
+    const wRate=Math.round(tntt*(rate===0.2?0.17:0.20)*1e9),wSub=Math.round(Math.max(0.1,lnkt-nonDed)*rate*1e9);
+    list.push({
+      tp:"tndn",src:"ext",
+      q:`Công ty độc lập có doanh thu năm trước ${prevRev} tỷ. Năm nay: doanh thu ${rev} tỷ, chi phí kế toán ${cost} tỷ (gồm ${Math.round(nonDed*1000)} triệu chi phí không được trừ). Thuế TNDN phải nộp theo Luật 67/2025/QH15 là?`,
+      ...buildOptions(fmtD(tax),[fmtD(wNoAdd),fmtD(wRate),fmtD(wSub),fmtD(tax+5e7),fmtD(tax+2e7)]),
+      why:`Doanh thu năm trước ${prevRev} tỷ → áp dụng thuế suất ${pct}% (≤3 tỷ: 15%; >3–50 tỷ: 17%; >50 tỷ: 20%). TNTT = Lợi nhuận kế toán + Chi phí không được trừ.`,
+      ex:`LNKT = ${rev} − ${cost} = ${lnkt} tỷ. Cộng ${nonDed} tỷ bị loại → TNTT = ${tntt} tỷ × ${pct}% = ${fmtD(tax)}.`
+    });
+  });
+
+  // 6. 20 câu tiền chậm nộp (0,03%/ngày)
+  [[20,15],[30,20],[40,25],[50,30],[60,10],[80,15],[100,20],[120,25],[150,30],[200,12],
+   [25,40],[45,20],[70,30],[90,10],[110,20],[140,15],[180,25],[250,10],[300,20],[75,16]]
+  .forEach(([amt,days])=>{
+    const pen=Math.round(amt*1e6*0.0003*days);
+    list.push({
+      tp:"cqt",src:"ext",
+      q:`Doanh nghiệp nộp chậm khoản thuế ${amt} triệu đồng trong ${days} ngày (sau ngày hết hạn nộp). Tiền chậm nộp phải nộp là bao nhiêu?`,
+      ...buildOptions(fmtD(pen),[fmtD(Math.round(amt*1e6*0.0005*days)),fmtD(Math.round(amt*1e6*0.0002*days)),fmtD(Math.round(amt*1e6*0.003*days)),fmtD(pen+300000)]),
+      why:"Mức tính tiền chậm nộp theo Luật Quản lý thuế là 0,03%/ngày trên số tiền thuế chậm nộp và khoản này không được trừ khi tính TNDN.",
+      ex:`${fmtD(amt*1e6)} × 0,03% × ${days} ngày = ${fmtD(pen)}.`
+    });
+  });
+
+  // 7. 20 câu tạm nộp TNDN 80%
+  [[200,140],[200,170],[300,210],[300,250],[400,280],[400,340],[500,350],[500,420],[600,400],[600,500],
+   [250,180],[250,210],[350,240],[350,290],[450,310],[450,370],[800,550],[800,660],[1000,720],[1000,850]]
+  .forEach(([total,paid])=>{
+    const min80=Math.round(total*0.8),short=min80-paid,rem=total-paid;
+    const ans=short>0?`Bị tính tiền chậm nộp trên phần thiếu so với mức 80% là ${short} triệu đồng (từ ngày 31/01 năm sau)`:`Đạt chuẩn tối thiểu 80%; không bị tính chậm nộp, chỉ nộp nốt ${rem} triệu đúng hạn quyết toán`;
+    const wrongs=short>0
+      ?[`Bị tính chậm nộp trên toàn bộ ${rem} triệu còn lại`,`Không bị tính chậm nộp miễn nộp đủ trước 31/03`,`Bị phạt cố định 20% trên ${short} triệu`]
+      :[`Vẫn bị tính chậm nộp trên ${rem} triệu từ 31/01`,`Được hoàn ngay ${-short} triệu`,`Phải xin gia hạn nộp ${rem} triệu`];
+    list.push({
+      tp:"bctc",src:"ext",
+      q:`Quyết toán thuế TNDN cả năm là ${total} triệu. Đến 30/01 năm sau đã tạm nộp 4 quý được ${paid} triệu. Nghĩa vụ tiền chậm nộp xử lý thế nào?`,
+      ...buildOptions(ans,wrongs),
+      why:"Tổng tạm nộp TNDN 4 quý không được thấp hơn 80% số thuế quyết toán năm; nếu thiếu, tính tiền chậm nộp 0,03%/ngày trên phần thiếu từ 31/01.",
+      ex:short>0?`80% × ${total} = ${min80}tr. Đã nộp ${paid}tr → thiếu ${short}tr.`:`80% × ${total} = ${min80}tr. Đã nộp ${paid}tr (≥ ${min80}tr) → đạt chuẩn, nộp nốt ${rem}tr trước 31/03.`
+    });
+  });
+
+  // 8. 20 câu khấu hao TSCĐ (đã sửa để 4 đáp án luôn khác nhau)
+  [[120,3,6],[180,3,6],[240,4,8],[300,3,5],[360,4,6],[400,4,8],[480,4,6],[600,5,10],[720,6,9],[900,5,10],
+   [150,3,5],[200,4,5],[240,3,6],[360,3,6],[420,3,7],[500,5,10],[540,6,9],[600,4,6],[800,5,8],[960,6,8]]
+  .forEach(([cost,accY,taxY])=>{
+    const da=cost/accY,dt=cost/taxY,diff=da-dt;
+    list.push({
+      tp:"bctc",src:"ext",
+      q:`TSCĐ nguyên giá ${cost} triệu dùng đầu năm. Kế toán khấu hao ${accY} năm nhưng khung thuế tối thiểu là ${taxY} năm (không thuộc diện khấu hao nhanh). Quyết toán TNDN năm đầu xử lý phần chênh lệch thế nào?`,
+      ...buildOptions(
+        `Chi phí khấu hao vượt khung bị loại khỏi thuế TNDN năm nay là ${diff} triệu đồng`,
+        [
+          `Được trừ đủ ${da} triệu đồng`,
+          `Loại toàn bộ ${da} triệu đồng`,
+          `Số bị loại là ${dt} triệu đồng`,
+          `Số bị loại là ${diff + dt / 2} triệu đồng`
+        ]
+      ),
+      why:"Khấu hao vượt khung quy định thuế sẽ bị loại khỏi chi phí được trừ trong năm (tạo chênh lệch tạm thời được khấu trừ) và điều chỉnh lại ở các năm sau.",
+      ex:`Khấu hao kế toán = ${cost}/${accY} = ${da}tr; tối đa theo thuế = ${cost}/${taxY} = ${dt}tr → loại ${diff}tr.`
+    });
+  });
+
+  // 9. 15 câu đối chiếu GTGT vs TNDN
+  [[10000,120,80],[15000,200,150],[8000,50,70],[20000,300,100],[12500,180,120],[18000,250,50],[9500,90,60],[25000,400,200],
+   [14000,110,90],[30000,350,250],[11000,140,60],[16500,220,80],[22000,180,120],[7500,60,40],[28000,320,180]]
+  .forEach(([vr,bi,fx])=>{
+    const tot=vr+bi+fx,diff=bi+fx;
+    list.push({
+      tp:"dc",src:"ext",
+      q:`Cả năm, doanh thu kê khai trên các tờ khai GTGT là ${fmt(vr)} triệu. Sổ TK 515 có lãi tiền gửi ${bi} triệu và lãi tỷ giá đã thực hiện ${fx} triệu. Kết luận đúng khi đối chiếu quyết toán TNDN?`,
+      ...buildOptions(`Tổng doanh thu tính TNDN là ${fmt(tot)} triệu; chênh ${fmt(diff)} triệu hợp lý do TK 515`,[`Phải khai bổ sung GTGT tăng ${fmt(diff)} triệu`,`Tổng DT tính TNDN chỉ là ${fmt(vr)} triệu`,`Chỉ cộng lãi tiền gửi nên tổng là ${fmt(vr+bi)} triệu`]),
+      why:"Lãi tiền gửi ngân hàng và lãi tỷ giá đã thực hiện thuộc doanh thu tài chính (TK 515), không kê GTGT nhưng phải tính thu nhập chịu thuế TNDN.",
+      ex:`${fmt(vr)} + ${bi} + ${fx} = ${fmt(tot)} triệu. Lưu bảng đối chiếu kèm sao kê ngân hàng.`
+    });
+  });
+
+  // 10. 15 câu phân bổ TK 242 (đã sửa để 4 đáp án luôn khác nhau kể cả khi used = m/2)
+  [[24,12,7],[36,12,9],[48,24,7],[60,12,10],[72,24,10],[18,12,5],[30,12,7],[48,12,11],[84,24,7],[96,24,9],
+   [120,24,7],[60,24,5],[42,12,7],[54,18,7],[72,12,10]]
+  .forEach(([amt,m,sm])=>{
+    const used=13-sm,pm=amt/m,exp=Number((pm*used).toFixed(2)),rem=Number((amt-exp).toFixed(2));
+    list.push({
+      tp:"thucchien",src:"ext",
+      q:`Đầu tháng ${sm}, trả trước ${amt} triệu (chưa VAT) gói phần mềm dùng ${m} tháng. Cuối năm tài chính (31/12), kế toán ghi nhận thế nào?`,
+      ...buildOptions(
+        `Chi phí năm nay ${fmtTr(exp)}, số dư cuối năm treo trên TK 242 là ${fmtTr(rem)}`,
+        [
+          `Đưa cả ${fmtTr(amt)} vào chi phí năm nay`,
+          `Chi phí năm nay ${fmtTr(rem)}, treo TK 242 là ${fmtTr(exp)}`,
+          `Chi phí năm nay ${fmtTr(Number((pm*(used-1)).toFixed(2)))}, treo TK 242 ${fmtTr(Number((amt-pm*(used-1)).toFixed(2)))}`,
+          `Chi phí năm nay ${fmtTr(Number((pm*(used+1)).toFixed(2)))}, treo TK 242 ${fmtTr(Number((amt-pm*(used+1)).toFixed(2)))}`
+        ]
+      ),
+      why:"Chi phí nhiều kỳ phải treo TK 242 và phân bổ đều theo số tháng thực tế sử dụng theo nguyên tắc phù hợp.",
+      ex:`Phân bổ/tháng = ${amt}/${m} = ${fmtTr(pm)}. Dùng ${used} tháng → chi phí ${fmtTr(exp)}, còn lại TK 242 = ${fmtTr(rem)}.`
+    });
+  });
+
+  return list;
+}
+
+/* ===== CẨM NANG 9 CHƯƠNG ===== */
+const HANDBOOK = {
+  hd:{t:"Ch.1 — Kiểm tra Hóa đơn & Chứng từ",bullets:[
+    "Kiểm tra tính hợp pháp trước khi thanh toán: tải file <strong>XML gốc</strong>, tra cứu MST bên bán tại <em>hoadondientu.gdt.gov.vn</em> xem còn hoạt động bình thường không.",
+    "Từ 01/7/2025 (Luật GTGT 2024 &amp; NĐ 181/2025): hóa đơn mua vào <strong>từ 5 triệu đồng trở lên</strong> (đã gồm VAT) hoặc mua nhiều lần cùng ngày cùng NCC đạt từ 5 triệu phải có chứng từ thanh toán không dùng tiền mặt.",
+    "Thời điểm lập hóa đơn bán hàng hóa: khi chuyển giao quyền sở hữu/sử dụng (không chờ thu tiền). Hóa đơn máy tính tiền kết nối CQT (NĐ 70/2025) không bắt buộc chữ ký số.",
+    "Sai MST, số tiền, thuế suất → lập hóa đơn điều chỉnh hoặc thay thế; tuyệt đối không sửa tay hay xóa bỏ khỏi phần mềm."
+  ],tip:"Bộ chứng từ chuẩn bảo vệ chi phí gồm: Hợp đồng / Đơn hàng + Hóa đơn điện tử (XML + PDF) + Biên bản giao nhận / Nghiệm thu + Chứng từ thanh toán (UNC / Sao kê)."},
+  gtgt:{t:"Ch.2 — Kê khai Thuế GTGT",bullets:[
+    "Khai theo tháng: hạn ngày <strong>20 tháng sau</strong>. Khai theo quý (DT năm trước ≤ 50 tỷ): hạn ngày cuối cùng của tháng đầu quý sau.",
+    "Công thức: <strong>GTGT phải nộp = Đầu ra − (Đầu vào khấu trừ + Số dư kỳ trước [22])</strong>. Âm → treo chỉ tiêu [43] chuyển kỳ sau.",
+    "Phân biệt <strong>0%</strong> (xuất khẩu — được khấu trừ/hoàn đầu vào) với <strong>Không chịu thuế</strong> (phần mềm, dạy học — không khấu trừ đầu vào).",
+    "Dùng chung cho cả hoạt động chịu thuế và không chịu thuế → phân bổ theo tỷ lệ doanh thu (phụ lục 01-4A/GTGT)."
+  ],tip:"Hóa đơn đầu vào bỏ sót → chủ động khai bổ sung kỳ gốc trước khi có quyết định thanh tra/kiểm tra thuế."},
+  tncn:{t:"Ch.3 — Thuế TNCN & Lương",bullets:[
+    "Kỳ tính thuế 2026: giảm trừ bản thân <strong>15,5 triệu/tháng</strong>, người phụ thuộc <strong>6,2 triệu/tháng</strong>; biểu thuế lũy tiến 5 bậc (5%, 10%, 20%, 30%, 35%).",
+    "Lao động không ký HĐLĐ hoặc HĐ &lt; 3 tháng chi trả <strong>từ 2 triệu/lần</strong> → khấu trừ 10%, trừ khi đủ điều kiện làm cam kết 08/CK-TNCN.",
+    "Các khoản miễn phổ biến: ăn ca theo quy định, trang phục (≤ 5tr/năm tiền mặt), công tác phí theo quy chế, phần trả cao hơn khi làm thêm giờ.",
+    "Nhân viên chỉ có 1 nơi HĐLĐ ≥ 3 tháng + thu nhập vãng lai bình quân ≤ 10tr/tháng đã trừ 10% vẫn được ủy quyền quyết toán."
+  ],tip:"Luôn khớp tổng thu nhập chịu thuế trên bảng lương, sổ TK 334 và tờ khai quyết toán 05/QTT-TNCN trước khi nộp."},
+  tndn:{t:"Ch.4 — Thuế TNDN & Chi phí được trừ",bullets:[
+    "Luật TNDN 67/2025/QH15: thuế suất <strong>15%</strong> (DT năm trước ≤ 3 tỷ), <strong>17%</strong> (&gt; 3 đến ≤ 50 tỷ), <strong>20%</strong> (phổ thông).",
+    "TNTT = Lợi nhuận kế toán + Chi phí không được trừ (chỉ tiêu B4) − Thu nhập miễn thuế − Lỗ kết chuyển (tối đa 5 năm).",
+    "Các khoản hay bị loại: phạt hành chính/chậm nộp thuế, chứng từ thiếu thanh toán không dùng tiền mặt, lãi vay tương ứng vốn điều lệ thiếu, lãi vay GDLK vượt 30% EBITDA.",
+    "Tạm nộp 4 quý trước 30/01 tối thiểu <strong>80%</strong> số thuế quyết toán cả năm để không bị tính tiền chậm nộp."
+  ],tip:"Khi DN có chi phí thực tế hợp lý nhưng thiếu thủ tục (như quy chế thưởng, biên bản giao nhận), hãy bổ sung quy trình từ đầu năm thay vì dồn cuối năm."},
+  dc:{t:"Ch.5 — Đối chiếu Sổ sách – Thuế",bullets:[
+    "Đối chiếu <strong>TK 133 ↔ chỉ tiêu [43]</strong> và <strong>TK 3331 ↔ chỉ tiêu [40]</strong> mỗi tháng/quý ngay khi chốt tờ khai.",
+    "Lập bảng đối chiếu <strong>Doanh thu GTGT ↔ Doanh thu TNDN (TK 511 + 515 + 711)</strong> để giải trình mọi chênh lệch hợp lý.",
+    "Kiểm tra <strong>âm quỹ TK 111</strong> và <strong>âm kho TK 156</strong> theo từng ngày — hai lỗi đỏ bị thanh tra soi đầu tiên.",
+    "Rà soát số dư công nợ (TK 131, 331) xem có khoản treo bất thường, dư bên ngược lại hoặc quá hạn lâu năm không."
+  ],tip:"Đừng chờ cuối năm mới đối chiếu! Khóa sổ hàng tháng giúp phát hiện hóa đơn sai/sót chỉ trong 15 phút."},
+  bctc:{t:"Ch.6 — Báo cáo Tài chính & Quyết toán",bullets:[
+    "Từ 01/01/2026: áp dụng <strong>Thông tư 99/2025/TT-BTC</strong> thay thế Thông tư 200/2014/TT-BTC.",
+    "Đủ bộ 4 báo cáo: Bảng CĐKT (Tình hình tài chính), Báo cáo KQKD, Báo cáo Lưu chuyển tiền tệ và Bản Thuyết minh BCTC.",
+    "Tuân thủ nguyên tắc dồn tích (ghi nhận đúng kỳ hoàn thành nghĩa vụ) và phù hợp (phân bổ TK 242, trích khấu hao đúng kỳ).",
+    "Hạn nộp năm dương lịch: thường là ngày <strong>31/03</strong> năm sau (ngày thứ 90)."
+  ],tip:"Đọc KQKD đi kèm LCTT giúp phân biệt ngay doanh nghiệp lãi thật hay chỉ 'lãi trên giấy'."},
+  cqt:{t:"Ch.7 — Làm việc & Giải trình CQT",bullets:[
+    "Mọi thông báo giải trình đều có thời hạn — luôn trả lời <strong>bằng văn bản</strong> qua Thuế điện tử kèm bảng đối chiếu &amp; chứng từ.",
+    "Nếu tự phát hiện sai trước khi có quyết định kiểm tra tại trụ sở → chủ động khai bổ sung và nộp đủ tiền thuế + tiền chậm nộp (0,03%/ngày).",
+    "Khi đón đoàn kiểm tra: đóng file hồ sơ theo từng năm/từng sắc thuế, có sẵn bảng tóm tắt đối chiếu để rút ngắn thời gian làm việc.",
+    "Nếu không đồng ý với biên bản kiểm tra: ghi rõ <strong>ý kiến bảo lưu</strong> kèm căn cứ pháp lý trước khi ký."
+  ],tip:"Giao tiếp điềm tĩnh, dựa trên số liệu và điều luật cụ thể luôn hiệu quả hơn tranh cãi cảm tính."},
+  thucchien:{t:"Ch.8 — Kiến thức Thực chiến DN",bullets:[
+    "Quản trị dòng tiền: theo dõi vòng quay khoản phải thu và hàng tồn kho để cảnh báo sớm nguy cơ hụt tiền trả lương/NCC.",
+    "Phân biệt rạch ròi <strong>Tối ưu thuế</strong> (quy chế, ưu đãi, đủ chứng từ hợp pháp) với <strong>Trốn thuế</strong> (hóa đơn khống, để ngoài sổ DT).",
+    "Kiểm tra <strong>Thuế Nhà thầu (FCT)</strong> khi mua quảng cáo, phần mềm, bản quyền từ tổ chức nước ngoài chưa đăng ký MST tại VN.",
+    "Sao lưu định kỳ hóa đơn XML/PDF, sổ sách và chứng từ tối thiểu <strong>10 năm</strong> (ổ cứng rời + cloud phân quyền)."
+  ],tip:"Giá trị lớn nhất của kế toán doanh nghiệp không chỉ là ghi chép quá khứ mà là cảnh báo rủi ro và tối ưu dòng tiền trước khi Giám đốc ra quyết định."},
+  pv:{t:"Ch.9 — Câu hỏi Phỏng vấn Tuyển dụng",bullets:[
+    "Kinh điển 1: <em>“Sếp yêu cầu mua hóa đơn khống / giảm doanh thu?”</em> → Phân tích rủi ro + đề xuất giải pháp tối ưu hợp pháp.",
+    "Kinh điển 2: <em>“Chi phí kế toán khác chi phí thuế TNDN thế nào?”</em> → Giải thích vai trò của chỉ tiêu B4.",
+    "Kinh điển 3: <em>“Nhận bàn giao từ kế toán cũ cần kiểm tra gì trước?”</em> → Biên bản/token/Thuế điện tử, số dư đầu kỳ, nợ thuế.",
+    "Kinh điển 4: <em>“Phân biệt TSCĐ &amp; CCDC (mốc 30 triệu), tiền đặt cọc (TK 131), hàng bán trả lại (TK 5212), âm quỹ/âm kho.”</em>"
+  ],tip:"Khi trả lời phỏng vấn, luôn đi theo công thức: <strong>Kết luận ngắn → Căn cứ pháp lý → Ví dụ con số thực tế bạn từng xử lý.</strong>"}
+};
+
+/* ===== 10 CÂU TỰ LUẬN THỰC CHIẾN & PHỎNG VẤN ===== */
+const ESSAYS = [
+  {id:"es1",tp:"hd",q:"Phát hiện 1 hóa đơn đầu vào giá trị 110 triệu đồng (đã gồm VAT 10%) của nhà cung cấp mới xuất tháng trước, nhưng nay tra cứu thấy MST bên bán rơi vào trạng thái 'Không hoạt động tại địa chỉ đã đăng ký'. Bạn xử lý thế nào?",
+   ans:"1) Rà soát ngày chuyển trạng thái so với ngày lập hóa đơn: nếu xuất trước khi bỏ trốn và chứng minh được giao dịch CÓ THẬT (hợp đồng, phiếu giao nhận, ảnh hàng, vận đơn, UNC đúng TK công ty bán) thì lập hồ sơ giải trình bảo vệ. 2) Nếu có dấu hiệu hóa đơn không hợp pháp hoặc không chứng minh được giao dịch thật: chủ động không kê khai khấu trừ GTGT (hoặc khai bổ sung loại VAT + loại chi phí TNDN nếu đã kê), báo cáo ngay Giám đốc và rà soát toàn bộ giao dịch với NCC đó."},
+  {id:"es2",tp:"dc",q:"Cuối năm tài chính, doanh thu trên các tờ khai GTGT cộng lại là 18 tỷ đồng nhưng trên Báo cáo KQKD là 18,6 tỷ đồng (lệch 600 triệu). Hãy nêu 4 nguyên nhân hợp lý có thể gây ra chênh lệch này và cách lập bảng giải trình.",
+   ans:"4 nguyên nhân phổ biến: (1) Doanh thu tài chính TK 515 (lãi tiền gửi ngân hàng, lãi tỷ giá) không kê GTGT; (2) Thu nhập khác TK 711 không thuộc diện kê thuế bán ra hoặc chỉ ghi nhận thuế khác; (3) Khác biệt thời điểm xuất hóa đơn dịch vụ thu tiền trước so với tiến độ ghi nhận doanh thu kế toán; (4) Hàng bán bị trả lại/chiết khấu thương mại ghi nhận khác kỳ. Cách làm: lập Bảng đối chiếu DT GTGT ↔ TNDN liệt kê từng dòng kèm số tài khoản, số chứng từ, sao kê ngân hàng để lưu hồ sơ kiểm toán/thuế."},
+  {id:"es3",tp:"tncn",q:"Giám đốc muốn tuyển 3 nhân viên kinh doanh với tổng chi trả 15 triệu/người/tháng. Có nên ký hợp đồng cộng tác viên cả năm để né đóng bảo hiểm không? Bạn tư vấn ra sao?",
+   ans:"Không nên 'lách' bằng hợp đồng CTV giả tạo khi bản chất công việc có chấm công, chỉ đạo trực tiếp, làm toàn thời gian (rủi ro bị cơ quan BHXH/Lao động truy thu + phạt và thuế loại chi phí). Hơn nữa HĐ CTV phải khấu trừ 10% TNCN tại nguồn nếu ≥ 2 triệu/lần (rắc rối hơn cho nhân viên). Giải pháp đúng: ký HĐLĐ đúng bản chất, xây cơ cấu lương hợp lý (lương cơ bản đóng BH + phụ cấp miễn thuế đúng quy định + thưởng KPI theo quy chế doanh thu thực tế)."},
+  {id:"es4",tp:"tndn",q:"Hãy phân tích trường hợp công ty vốn điều lệ đăng ký 10 tỷ, thực góp 6 tỷ nhưng lại vay ngân hàng 5 tỷ với lãi suất 10%/năm (lãi 500 triệu/năm). Khi quyết toán TNDN phải điều chỉnh chỉ tiêu nào, bao nhiêu tiền?",
+   ans:"Phần vốn điều lệ còn thiếu = 10 − 6 = 4 tỷ đồng. Vì số tiền vay (5 tỷ) lớn hơn số vốn thiếu (4 tỷ), nên phần chi phí lãi vay tương ứng với 4 tỷ vốn thiếu KHÔNG được trừ khi tính TNDN: 4 tỷ × 10% = 400 triệu đồng. Trên sổ sách vẫn ghi đủ 500 triệu chi phí tài chính (TK 635), nhưng khi lập tờ khai quyết toán 03/TNDN phải cộng lại 400 triệu vào chỉ tiêu B4 (chi phí không được trừ); phần lãi tương ứng 1 tỷ vượt số vốn thiếu (100 triệu) vẫn được trừ nếu đủ điều kiện."},
+  {id:"es5",tp:"gtgt",q:"Kế toán phát hiện tháng 3 có hóa đơn bán hàng trị giá 50 triệu (VAT 10%) bị lập SAI số tiền (đúng là 45 triệu + VAT 4,5 triệu). Hai bên đã kê khai tháng 3. Nêu quy trình xử lý đúng cho cả bên bán và bên mua.",
+   ans:"Bước 1: Hai bên lập văn bản thỏa thuận ghi rõ sai sót hóa đơn gốc (số, ký hiệu, ngày, nội dung sai). Bước 2: Bên bán lập hóa đơn điện tử điều chỉnh giảm 5 triệu tiền hàng và 0,5 triệu VAT (ghi rõ 'Điều chỉnh giảm cho hóa đơn số...'). Bước 3: Kê khai thuế theo quy định — bên bán và bên mua thực hiện điều chỉnh/khai bổ sung để đảm bảo số thuế GTGT khớp thực tế, đồng thời hạch toán giảm doanh thu, giảm VAT đầu ra (bên bán) và giảm giá trị hàng/chi phí, giảm VAT đầu vào (bên mua)."},
+  {id:"es6",tp:"bctc",q:"Vì sao một doanh nghiệp mới khởi nghiệp có Báo cáo KQKD báo lãi liên tục 2 năm nhưng vẫn phải vay nóng trả lương và có nguy cơ phá sản?",
+   ans:"Vì Lợi nhuận kế toán ghi nhận theo cơ sở dồn tích (chỉ cần giao hàng là ghi doanh thu, chưa cần thu được tiền), trong khi khả năng sống còn phụ thuộc Dòng tiền thực (Báo cáo LCTT). Nếu tiền bị kẹt ở khoản phải thu khách hàng khó đòi (TK 131), hàng tồn kho ứ đọng (TK 156), hoặc DN dùng tiền mặt mua sắm máy móc lớn/trả nợ gốc vay thì dòng tiền kinh doanh âm kéo dài dẫn đến mất khả năng thanh toán."},
+  {id:"es7",tp:"cqt",q:"Cơ quan thuế gọi điện báo chuẩn bị kiểm tra hồ sơ quyết toán thuế 3 năm gần nhất do DN có lỗ liên tục và dư khấu trừ GTGT lớn. Bạn lập kế hoạch chuẩn bị trong 2 tuần thế nào?",
+   ans:"Tuần 1 (Rà soát rủi ro): Đối chiếu lại toàn bộ tờ khai GTGT–TNCN–TNDN với sổ cái; lọc các hóa đơn giá trị lớn kiểm tra MST bên bán &amp; UNC; rà âm quỹ 111, âm kho 156, chi phí không được trừ (lương, lãi vay, phạt, TSCĐ vượt khung); tự tính trước các rủi ro truy thu để báo cáo Ban Giám đốc. Tuần 2 (Đóng hồ sơ): Sắp xếp theo từng năm, lập bảng tổng hợp đối chiếu doanh thu, bảng trích khấu hao/TK 242, hợp đồng gốc, phân công người tiếp đoàn và lưu trữ file mềm sẵn sàng tra cứu nhanh."},
+  {id:"es8",tp:"thucchien",q:"Công ty chi 20 triệu đồng mua quà tặng Tết cho khách hàng đối tác (hóa đơn GTGT đầy đủ, chuyển khoản). Cần những thủ tục gì để khoản này được tính chi phí hợp lý và không bị rủi ro thuế?",
+   ans:"1) Xuất hóa đơn GTGT đầu ra cho phần hàng/quà biếu tặng khách hàng theo đúng giá mua/giá thị trường (tính VAT đầu ra tương ứng); 2) Lập quyết định/kế hoạch tặng quà của Giám đốc và danh sách khách hàng ký nhận/phương án phân bổ; 3) Lưu đủ hóa đơn đầu vào + chứng từ chuyển khoản (vì ≥ 5 triệu). Chi phí quà tặng phục vụ SXKD có đủ chứng từ được tính chi phí được trừ TNDN."},
+  {id:"es9",tp:"pv",q:"[Phỏng vấn thực tế] Bạn từng gặp sai sót kế toán nào đáng nhớ nhất và rút ra quy trình kiểm soát gì để không lặp lại?",
+   ans:"Khung trả lời STAR: (S) Nêu bối cảnh ngắn (ví dụ: cuối quý phát hiện lệch TK 133 và chỉ tiêu [43] do bỏ sót bút toán loại hóa đơn tiền mặt hoặc nhập nhầm kỳ). (T) Trách nhiệm rà soát &amp; sửa sai trước hạn nộp tờ khai. (A) Hành động cụ thể: đối chiếu từng hóa đơn trên cổng hoadondientu với sổ cái, lập lại bảng kiểm tra 3 bước trước khi ký số tờ khai. (R) Kết quả: số liệu khớp 100%, không bị phạt và áp dụng checklist hàng tháng cho cả phòng."},
+  {id:"es10",tp:"pv",q:"[Phỏng vấn kế toán tổng hợp] Nếu được nhận vào công ty, trong 30 ngày đầu tiên bạn sẽ làm gì để nắm trọn tình hình tài chính – thuế của doanh nghiệp?",
+   ans:"Tuần 1: Nhận bàn giao đầy đủ chứng từ, phần mềm, token, kiểm tra tài khoản Thuế điện tử/HĐĐT, xem nợ thuế và thông báo tồn đọng. Tuần 2: Đọc BCTC 2 năm gần nhất, đối chiếu số dư đầu kỳ các TK trọng yếu (111, 112, 131, 331, 133, 333, 156, 211) và nắm rõ mô hình kinh doanh/dòng doanh thu. Tuần 3–4: Chuẩn hóa quy trình kiểm soát hóa đơn đầu vào (ngưỡng 5 triệu, tra cứu MST), lịch nộp báo cáo định kỳ và gửi báo cáo đánh giá rủi ro/đề xuất tối ưu cho Ban Giám đốc."}
+];
+
+/* ===== KHỞI TẠO KHO CÂU HỎI & TRẠNG THÁI ===== */
+let ALL_Q = [
+  ...CORE_Q.map(q => ({ ...q, src: "core" })),
+  ...generateDynamicQuestions()
+].map((q, i) => ({ ...q, id: "q_" + i }));
+
+const STORE_KEY = "ktdn_studio_v2";
+const defaultState = {
+  theme: "dark",
+  mastered: [],
+  wrong: [],
+  saved: [],
+  hbDone: [],
+  esDone: [],
+  esNotes: {},
+  history: []
+};
+let S = { ...defaultState };
+try {
+  const raw = JSON.parse(localStorage.getItem(STORE_KEY) || "null");
+  if (raw && typeof raw === "object") S = { ...defaultState, ...raw };
+} catch {}
+
+const saveState = () => {
+  try { localStorage.setItem(STORE_KEY, JSON.stringify(S)); } catch {}
+  updateHeaderBadges();
+};
+
+const masteredSet = new Set(S.mastered);
+const wrongSet = new Set(S.wrong);
+const savedSet = new Set(S.saved);
+const hbDoneSet = new Set(S.hbDone);
+const esDoneSet = new Set(S.esDone);
+
+function syncSetsToState() {
+  S.mastered = [...masteredSet];
+  S.wrong = [...wrongSet];
+  S.saved = [...savedSet];
+  S.hbDone = [...hbDoneSet];
+  S.esDone = [...esDoneSet];
+  saveState();
+}
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m]));
+const shuffle = arr => {
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+};
+
+/* ===== UI STATE ===== */
+let currentView = "quiz";
+let quizMode = "practice";
+let selTp = "all";
+let selSrc = "all";
+let currentOrder = [];
+let sessionAnswers = {};
+let curPage = 1;
+const PAGE_SIZE = 15;
+let hbKey = "hd";
+let esFilter = "all";
+
+// Mock Exam state
+let mockTimer = null;
+let mockSecs = 1800;
+let mockMcq = [];
+let mockEssays = [];
+let mockPicks = {};
+let mockEssayNotes = {};
+let mockSubmitted = false;
+let mockOrderMap = {};
+
+/* ===== THEME ===== */
+function applyTheme(t) {
+  document.documentElement.setAttribute("data-theme", t);
+  document.querySelectorAll(".sw").forEach(b => b.classList.toggle("active", b.dataset.t === t));
+  S.theme = t;
+  saveState();
+}
+document.querySelectorAll(".sw").forEach(b => b.onclick = () => applyTheme(b.dataset.t));
+
+/* ===== HEADER BADGES & HERO ===== */
+function updateHeaderBadges() {
+  const total = ALL_Q.length;
+  const coreCnt = ALL_Q.filter(q => q.src === "core").length;
+  const extCnt = ALL_Q.filter(q => q.src !== "core").length;
+
+  $("bHandbook").textContent = `${hbDoneSet.size}/${TP_KEYS.length} Ch`;
+  $("bQuiz").textContent = `${total} câu · ${wrongSet.size} sai`;
+  $("bEssay").textContent = `${esDoneSet.size}/${ESSAYS.length}`;
+  $("bSaved").textContent = savedSet.size;
+
+  $("heroTitle").textContent = `${total} Câu Trắc Nghiệm Phủ Trọn 9 Chuyên Đề (${coreCnt} câu Trọng tâm & PV + ${extCnt} câu Mở rộng)`;
+  $("heroProgress").innerHTML = `Đã thành thạo <strong>${masteredSet.size}/${total}</strong> câu · Cần ôn lại: <strong>${wrongSet.size}</strong> câu.`;
+  $("btnModeWrong").textContent = `🎯 Ôn câu sai (${wrongSet.size})`;
+  $("btnModeHist").textContent = `📜 Lịch sử thi (${S.history.length})`;
+
+  $("srcAll").textContent = `Mọi nguồn (${total})`;
+  $("srcCore").textContent = `★ Trọng tâm & PV (${coreCnt})`;
+  $("srcExt").textContent = `Tình huống mở rộng (${extCnt})`;
+}
+
+/* ===== VIEW SWITCH ===== */
+function switchView(v) {
+  currentView = v;
+  document.querySelectorAll("#mainNav .nav-btn").forEach(b => b.classList.toggle("active", b.dataset.view === v));
+  ["quiz","handbook","essay","mock","appendix"].forEach(k => $("view-" + k).classList.toggle("hide", k !== v));
+  if (v === "handbook") renderHandbook();
+  if (v === "essay") renderEssays();
+  if (v === "quiz") renderQuizBody();
+  if (v === "mock" && !mockMcq.length) renderMockIntro();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+document.querySelectorAll("#mainNav .nav-btn").forEach(b => b.onclick = () => switchView(b.dataset.view));
+
+/* ===== QUIZ CONTROLS & RENDER ===== */
+function getFilteredPool() {
+  if (quizMode === "wrong") return ALL_Q.filter(q => wrongSet.has(q.id));
+  if (quizMode === "quick20") return shuffle(ALL_Q).slice(0, 20);
+  return ALL_Q.filter(q => {
+    const okTp = selTp === "all" || q.tp === selTp;
+    const okSrc = selSrc === "all" || (selSrc === "core" ? q.src === "core" : q.src !== "core");
+    return okTp && okSrc;
+  });
+}
+
+function rebuildOrder(doShuffle = false) {
+  const pool = getFilteredPool();
+  currentOrder = doShuffle ? shuffle(pool) : pool;
+  curPage = 1;
+}
+
+function renderChapterChips() {
+  const totalDone = ALL_Q.filter(q => masteredSet.has(q.id)).length;
+  const allChip = `<button class="chip ${selTp==="all"?"active":""}" data-tp="all">✓ Tất cả 9 Chuyên đề (${totalDone}/${ALL_Q.length})</button>`;
+  const tpChips = TP_KEYS.map(k => {
+    const qs = ALL_Q.filter(q => q.tp === k);
+    const done = qs.filter(q => masteredSet.has(q.id)).length;
+    const cls = selTp === k ? "active" : (done > 0 ? "done" : "");
+    return `<button class="chip ${cls}" data-tp="${k}">${done === qs.length && qs.length ? "✓ " : ""}${TP[k].short} (${done}/${qs.length})</button>`;
+  }).join("");
+  $("chapterChips").innerHTML = allChip + tpChips;
+  $("chapterChips").querySelectorAll(".chip").forEach(b => b.onclick = () => {
+    selTp = b.dataset.tp;
+    rebuildOrder(false);
+    renderChapterChips();
+    renderQuizBody();
+  });
+}
+
+function renderQuestionCard(q, numLabel, opts = {}) {
+  const isMock = !!opts.isMock;
+  const showResult = isMock ? mockSubmitted : (sessionAnswers[q.id] !== undefined);
+  const picked = isMock ? mockPicks[q.id] : sessionAnswers[q.id]?.pickedOrig;
+
+  let orderIdxs;
+  if (isMock) {
+    if (!mockOrderMap[q.id]) mockOrderMap[q.id] = shuffle(q.o.map((_, i) => i));
+    orderIdxs = mockOrderMap[q.id];
+  } else {
+    if (!sessionAnswers[q.id]?.orderIdxs) {
+      if (!q._shuf) q._shuf = shuffle(q.o.map((_, i) => i));
+      orderIdxs = q._shuf;
+    } else {
+      orderIdxs = sessionAnswers[q.id].orderIdxs;
+    }
+  }
+
+  const isSaved = savedSet.has(q.id);
+  const srcTag = q.src === "core"
+    ? `<span class="tag core">★ Trọng tâm &amp; PV</span>`
+    : q.src === "csv"
+    ? `<span class="tag ext-csv">Sheets online</span>`
+    : `<span class="tag ext">Mở rộng</span>`;
+  let stateTag = "";
+  let cardCls = "q-card";
+  if (showResult && picked !== undefined) {
+    const right = picked === q.a;
+    cardCls += right ? " state-ok" : " state-bad";
+    stateTag = right ? `<span class="tag ok">✓ Chính xác</span>` : `<span class="tag bad">✕ Chưa đúng</span>`;
+  } else if (!isMock && masteredSet.has(q.id)) {
+    stateTag = `<span class="tag ok">✓ Đã thành thạo</span>`;
+  } else if (!isMock && wrongSet.has(q.id)) {
+    stateTag = `<span class="tag bad">Cần ôn lại</span>`;
+  }
+
+  const letters = ["A","B","C","D"];
+  const opsHtml = orderIdxs.map((origIdx, pos) => {
+    let cls = "opt";
+    if (showResult) {
+      if (origIdx === q.a) cls += " ok";
+      else if (origIdx === picked) cls += " bad";
+    } else if (isMock && origIdx === picked) {
+      cls += " selected";
+    }
+    return `<button class="${cls}" ${showResult?"disabled":""} data-qid="${q.id}" data-k="${origIdx}">
+      <span class="ltr">${letters[pos]}</span>
+      <span>${esc(q.o[origIdx])}</span>
+    </button>`;
+  }).join("");
+
+  let fbHtml = "";
+  if (showResult) {
+    const right = picked === q.a;
+    const headTxt = picked === undefined
+      ? `Chưa chọn đáp án — Đáp án đúng: ${esc(q.o[q.a])}`
+      : right
+      ? "Chính xác!"
+      : `Chưa đúng — Đáp án đúng: ${esc(q.o[q.a])}`;
+    fbHtml = `<div class="fb">
+      <h4 class="${right?"v-ok":"v-bad"}">${headTxt}</h4>
+      <p><span class="why-lbl">Tại sao phải như vậy:</span> ${esc(q.why)}</p>
+      <p><span class="ex-lbl">Ví dụ thực tế:</span> ${esc(q.ex)}</p>
+    </div>`;
+  }
+
+  return `<article class="${cardCls}" id="card-${q.id}">
+    <div class="q-meta">
+      <div class="q-tags">
+        <span class="tag">${esc(numLabel)}</span>
+        <span class="tag">${esc(TP[q.tp]?.short || q.tp)}</span>
+        ${srcTag}${stateTag}
+      </div>
+      <button class="save-btn ${isSaved?"saved":""}" data-save="${q.id}">${isSaved?"★ Đã lưu":"☆ Lưu"}</button>
+    </div>
+    <p class="q-text">${esc(q.q)}</p>
+    <div class="opts">${opsHtml}</div>
+    ${fbHtml}
+  </article>`;
+}
+
+function bindCardEvents(container, isMock = false) {
+  container.querySelectorAll(".save-btn").forEach(btn => {
+    btn.onclick = () => {
+      const id = btn.dataset.save;
+      savedSet.has(id) ? savedSet.delete(id) : savedSet.add(id);
+      syncSetsToState();
+      btn.classList.toggle("saved", savedSet.has(id));
+      btn.textContent = savedSet.has(id) ? "★ Đã lưu" : "☆ Lưu";
+    };
+  });
+
+  container.querySelectorAll(".opt").forEach(btn => {
+    btn.onclick = () => {
+      const qid = btn.dataset.qid;
+      const k = parseInt(btn.dataset.k, 10);
+      const q = ALL_Q.find(x => x.id === qid);
+      if (!q) return;
+
+      if (isMock) {
+        if (mockSubmitted) return;
+        mockPicks[qid] = k;
+        renderMockActive();
+        return;
+      }
+
+      if (sessionAnswers[qid] !== undefined) return;
+      sessionAnswers[qid] = { pickedOrig: k, orderIdxs: q._shuf || q.o.map((_, i) => i) };
+      if (k === q.a) {
+        masteredSet.add(qid);
+        wrongSet.delete(qid);
+      } else {
+        wrongSet.add(qid);
+      }
+      syncSetsToState();
+      renderChapterChips();
+
+      const oldCard = $("card-" + qid);
+      if (oldCard) {
+        const tmp = document.createElement("div");
+        const idxInSet = currentOrder.findIndex(x => x.id === qid);
+        tmp.innerHTML = renderQuestionCard(q, `Câu ${idxInSet + 1}/${currentOrder.length}`);
+        const newCard = tmp.firstElementChild;
+        oldCard.replaceWith(newCard);
+        bindCardEvents(newCard, false);
+        updateQuizStatsLine();
+      }
+    };
+  });
+}
+
+function updateQuizStatsLine() {
+  const el = $("quizStatsLine");
+  if (!el) return;
+  const answeredInOrder = currentOrder.filter(q => sessionAnswers[q.id] !== undefined);
+  const correctInOrder = answeredInOrder.filter(q => sessionAnswers[q.id].pickedOrig === q.a).length;
+  el.innerHTML = `Trong lượt này: đã làm <strong>${answeredInOrder.length}/${currentOrder.length}</strong> · đúng <strong>${correctInOrder}</strong>`;
+  if (quizMode === "quick20" && answeredInOrder.length === currentOrder.length && currentOrder.length > 0) {
+    renderQuizBody();
+  }
+}
+
+function renderQuizBody() {
+  const body = $("quizBody");
+  $("practiceControls").classList.toggle("hide", quizMode === "history" || quizMode === "quick20");
+
+  if (quizMode === "history") {
+    if (!S.history.length) {
+      body.innerHTML = `<div class="q-card"><p style="margin:0;color:var(--mute)">Chưa có lịch sử làm bài. Hãy làm một đề <strong>Thi thử nhanh (20 câu)</strong> hoặc <strong>Thi thử tổng hợp (20 TN + 3 TL)</strong> để hệ thống tự ghi lại.</p></div>`;
+      return;
+    }
+    body.innerHTML = `<div class="q-card">
+      <div class="q-meta"><strong>Lịch sử các lần thi gần đây</strong><button class="chip" id="clearHist">Xóa lịch sử</button></div>
+      ${S.history.slice().reverse().map(h => `
+        <div class="hist-row">
+          <div><strong>${esc(h.title)}</strong><div style="font-size:.78rem;color:var(--mute)">${esc(h.date)}</div></div>
+          <div style="font-weight:700" class="${h.pct>=80?"v-ok":h.pct>=50?"":"v-bad"}">${h.score}/${h.total} (${h.pct}%)</div>
+        </div>`).join("")}
+    </div>`;
+    const ch = $("clearHist");
+    if (ch) ch.onclick = () => { S.history = []; saveState(); renderQuizBody(); };
+    return;
+  }
+
+  if (!currentOrder.length) {
+    body.innerHTML = `<div class="q-card"><p style="margin:0;color:var(--mute)">${quizMode==="wrong"?"Tuyệt vời! Hiện bạn không còn câu nào làm sai cần ôn lại.":"Không có câu hỏi nào khớp bộ lọc hiện tại."}</p></div>`;
+    return;
+  }
+
+  const totalPages = Math.max(1, Math.ceil(currentOrder.length / PAGE_SIZE));
+  curPage = Math.min(curPage, totalPages);
+  const start = (curPage - 1) * PAGE_SIZE;
+  const slice = currentOrder.slice(start, start + PAGE_SIZE);
+  const answeredInOrder = currentOrder.filter(q => sessionAnswers[q.id] !== undefined);
+  const correctInOrder = answeredInOrder.filter(q => sessionAnswers[q.id].pickedOrig === q.a).length;
+
+  let topBar = `<div class="list-head">
+    <span>Hiển thị <strong>${start+1}–${start+slice.length}</strong> / <strong>${currentOrder.length}</strong> câu</span>
+    <span id="quizStatsLine">Trong lượt này: đã làm <strong>${answeredInOrder.length}/${currentOrder.length}</strong> · đúng <strong>${correctInOrder}</strong></span>
+  </div>`;
+
+  if (quizMode === "quick20" && answeredInOrder.length === currentOrder.length && currentOrder.length > 0) {
+    const pct = Math.round((correctInOrder / currentOrder.length) * 100);
+    topBar += `<div class="q-card" style="border-color:var(--gold-bd)">
+      <p class="score-big">${correctInOrder}/${currentOrder.length} (${pct}%)</p>
+      <p style="margin:6px 0 12px;color:var(--mute)">${pct>=85?"Rất chắc nghiệp vụ!":"Xem lại các câu có giải thích bên dưới để lấp lỗ hổng kiến thức."}</p>
+      <button class="chip gold-btn" id="saveQuickHist">💾 Lưu kết quả vào Lịch sử thi</button>
+      <button class="chip" id="newQuick20">🔀 Làm đề 20 câu mới</button>
+    </div>`;
+  }
+
+  const cardsHtml = slice.map((q, idx) => renderQuestionCard(q, `Câu ${start + idx + 1}/${currentOrder.length}`)).join("");
+  const pagerHtml = totalPages > 1 ? `<div class="pager">
+    <button class="chip" id="pgPrev" ${curPage===1?"disabled":""}>← Trang trước</button>
+    <span style="font-size:.86rem;color:var(--mute)">Trang ${curPage} / ${totalPages}</span>
+    <button class="chip" id="pgNext" ${curPage===totalPages?"disabled":""}>Trang sau →</button>
+  </div>` : "";
+
+  body.innerHTML = topBar + cardsHtml + pagerHtml;
+  bindCardEvents(body, false);
+
+  if ($("pgPrev")) $("pgPrev").onclick = () => { curPage--; renderQuizBody(); window.scrollTo({top:220,behavior:"smooth"}); };
+  if ($("pgNext")) $("pgNext").onclick = () => { curPage++; renderQuizBody(); window.scrollTo({top:220,behavior:"smooth"}); };
+  if ($("saveQuickHist")) $("saveQuickHist").onclick = () => {
+    logHistory("Thi thử nhanh (20 câu)", correctInOrder, currentOrder.length);
+    $("saveQuickHist").textContent = "✓ Đã lưu lịch sử";
+    $("saveQuickHist").disabled = true;
+  };
+  if ($("newQuick20")) $("newQuick20").onclick = () => {
+    currentOrder.forEach(q => { delete sessionAnswers[q.id]; delete q._shuf; });
+    rebuildOrder(true);
+    renderQuizBody();
+  };
+}
+
+function logHistory(title, score, total) {
+  const pct = Math.round((score / Math.max(1, total)) * 100);
+  const now = new Date().toLocaleString("vi-VN");
+  S.history.push({ title, score, total, pct, date: now });
+  if (S.history.length > 50) S.history = S.history.slice(-50);
+  saveState();
+}
+
+// Mode buttons
+document.querySelectorAll("#view-quiz .seg-btn").forEach(b => b.onclick = () => {
+  quizMode = b.dataset.mode;
+  document.querySelectorAll("#view-quiz .seg-btn").forEach(x => x.classList.toggle("active", x === b));
+  if (quizMode === "quick20") {
+    ALL_Q.forEach(q => { delete sessionAnswers[q.id]; delete q._shuf; });
+  }
+  rebuildOrder(quizMode === "quick20");
+  renderQuizBody();
+});
+
+// Source buttons
+document.querySelectorAll("#sourceRow [data-src]").forEach(b => b.onclick = () => {
+  selSrc = b.dataset.src;
+  document.querySelectorAll("#sourceRow [data-src]").forEach(x => x.classList.toggle("active", x === b));
+  rebuildOrder(false);
+  renderQuizBody();
+});
+
+$("btnShuffle").onclick = () => {
+  currentOrder.forEach(q => { if (sessionAnswers[q.id] === undefined) delete q._shuf; });
+  currentOrder = shuffle(currentOrder);
+  curPage = 1;
+  renderQuizBody();
+};
+
+$("btnResetSet").onclick = () => {
+  currentOrder.forEach(q => { delete sessionAnswers[q.id]; delete q._shuf; });
+  curPage = 1;
+  renderQuizBody();
+};
+
+/* ===== HANDBOOK ===== */
+function renderHandbook() {
+  $("hbProgress").innerHTML = `Đã đọc <strong>${hbDoneSet.size}/${TP_KEYS.length}</strong> chuyên đề.`;
+  $("hbMenu").innerHTML = TP_KEYS.map(k => `
+    <button class="ch-item ${hbKey===k?"active":""}" data-hb="${k}">
+      <span>${esc(TP[k].short)}</span>
+      <span class="badge ${hbDoneSet.has(k)?"ok":""}">${hbDoneSet.has(k)?"✓ Đã đọc":"Chưa đọc"}</span>
+    </button>`).join("");
+  $("hbMenu").querySelectorAll(".ch-item").forEach(b => b.onclick = () => { hbKey = b.dataset.hb; renderHandbook(); });
+
+  const ch = HANDBOOK[hbKey];
+  const isDone = hbDoneSet.has(hbKey);
+  $("hbContent").innerHTML = `
+    <div class="q-meta">
+      <span class="eyebrow" style="margin:0">${esc(TP[hbKey].full)}</span>
+      <button class="chip ${isDone?"done":"gold-btn"}" id="toggleHbDone">${isDone?"✓ Đã đọc chương này":"Đánh dấu đã đọc"}</button>
+    </div>
+    <h2>${ch.t}</h2>
+    <ul>${ch.bullets.map(x => `<li>${x}</li>`).join("")}</ul>
+    <div class="callout"><strong>Mẹo thực chiến:</strong> ${ch.tip}</div>
+    <button class="chip" id="goPracticeHb">📝 Luyện câu trắc nghiệm ${esc(TP[hbKey].short)} ngay →</button>
+  `;
+  $("toggleHbDone").onclick = () => {
+    isDone ? hbDoneSet.delete(hbKey) : hbDoneSet.add(hbKey);
+    syncSetsToState();
+    renderHandbook();
+  };
+  $("goPracticeHb").onclick = () => {
+    selTp = hbKey;
+    selSrc = "all";
+    quizMode = "practice";
+    document.querySelectorAll("#view-quiz .seg-btn").forEach(x => x.classList.toggle("active", x.dataset.mode === "practice"));
+    document.querySelectorAll("#sourceRow [data-src]").forEach(x => x.classList.toggle("active", x.dataset.src === "all"));
+    rebuildOrder(false);
+    renderChapterChips();
+    switchView("quiz");
+  };
+}
+
+/* ===== ESSAYS ===== */
+function renderEssays() {
+  $("esProgress").innerHTML = `Đã hoàn thành <strong>${esDoneSet.size}/${ESSAYS.length}</strong> câu tình huống tự luận.`;
+  const filtered = ESSAYS.filter(e => esFilter === "all" ? true : esFilter === "done" ? esDoneSet.has(e.id) : !esDoneSet.has(e.id));
+  if (!filtered.length) {
+    $("essayList").innerHTML = `<div class="q-card"><p style="margin:0;color:var(--mute)">Không có câu tự luận nào trong bộ lọc này.</p></div>`;
+    return;
+  }
+  $("essayList").innerHTML = filtered.map((e, i) => {
+    const done = esDoneSet.has(e.id);
+    return `<article class="q-card ${done?"state-ok":""}">
+      <div class="q-meta">
+        <div class="q-tags">
+          <span class="tag">Tự luận #${i+1}</span>
+          <span class="tag">${esc(TP[e.tp]?.short || e.tp)}</span>
+          ${done?`<span class="tag ok">✓ Hoàn thành</span>`:""}
+        </div>
+        <button class="chip ${done?"done":""}" data-esdone="${e.id}">${done?"✓ Đã làm":"Đánh dấu xong"}</button>
+      </div>
+      <p class="q-text">${esc(e.q)}</p>
+      <textarea class="ta" data-esnote="${e.id}" placeholder="Viết nhanh hướng xử lý / câu trả lời phỏng vấn của bạn (tự lưu)...">${esc(S.esNotes[e.id] || "")}</textarea>
+      <button class="chip gold-btn" data-estog="ans-${e.id}">💡 Xem gợi ý đáp án chuẩn</button>
+      <div class="fb hide" id="ans-${e.id}"><strong>Hướng xử lý &amp; đáp án mẫu:</strong><p>${e.ans}</p></div>
+    </article>`;
+  }).join("");
+
+  $("essayList").querySelectorAll("[data-esdone]").forEach(b => b.onclick = () => {
+    const id = b.dataset.esdone;
+    esDoneSet.has(id) ? esDoneSet.delete(id) : esDoneSet.add(id);
+    syncSetsToState();
+    renderEssays();
+  });
+  $("essayList").querySelectorAll("[data-estog]").forEach(b => b.onclick = () => {
+    $(b.dataset.estog).classList.toggle("hide");
+  });
+  $("essayList").querySelectorAll("[data-esnote]").forEach(t => t.oninput = () => {
+    S.esNotes[t.dataset.esnote] = t.value;
+    saveState();
+  });
+}
+document.querySelectorAll("#view-essay .seg-btn").forEach(b => b.onclick = () => {
+  esFilter = b.dataset.esf;
+  document.querySelectorAll("#view-essay .seg-btn").forEach(x => x.classList.toggle("active", x === b));
+  renderEssays();
+});
+
+/* ===== MOCK EXAM (20 TN + 3 TL) ===== */
+function renderMockIntro() {
+  $("mockBody").innerHTML = `<div class="q-card"><p style="margin:0;color:var(--mute)">Bấm <strong>“Bắt đầu đề thi mới (30 phút)”</strong> ở trên để hệ thống random 20 câu trắc nghiệm + 3 tình huống tự luận phỏng vấn.</p></div>`;
+  $("resetMockBtn").classList.add("hide");
+}
+function fmtClock(s) {
+  const m = String(Math.floor(s / 60)).padStart(2,"0");
+  const r = String(s % 60).padStart(2,"0");
+  return `${m}:${r}`;
+}
+function startMock() {
+  clearInterval(mockTimer);
+  mockMcq = shuffle(ALL_Q).slice(0, 20);
+  mockEssays = shuffle(ESSAYS).slice(0, 3);
+  mockPicks = {};
+  mockEssayNotes = {};
+  mockOrderMap = {};
+  mockSubmitted = false;
+  mockSecs = 1800;
+  $("resetMockBtn").classList.remove("hide");
+  renderMockActive();
+  mockTimer = setInterval(() => {
+    if (mockSubmitted) { clearInterval(mockTimer); return; }
+    mockSecs--;
+    const tEl = $("mockClock");
+    if (tEl) tEl.textContent = fmtClock(Math.max(0, mockSecs));
+    if (mockSecs <= 0) submitMock();
+  }, 1000);
+}
+function submitMock() {
+  if (mockSubmitted) return;
+  mockSubmitted = true;
+  clearInterval(mockTimer);
+  let ok = 0;
+  mockMcq.forEach(q => {
+    const p = mockPicks[q.id];
+    if (p === q.a) { ok++; masteredSet.add(q.id); wrongSet.delete(q.id); }
+    else { wrongSet.add(q.id); }
+  });
+  syncSetsToState();
+  logHistory("Thi thử tổng hợp (20 TN + 3 TL)", ok, mockMcq.length);
+  renderChapterChips();
+  renderMockActive();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+function renderMockActive() {
+  const doneCnt = Object.keys(mockPicks).length;
+  let scoreCard = "";
+  if (mockSubmitted) {
+    const ok = mockMcq.filter(q => mockPicks[q.id] === q.a).length;
+    const pct = Math.round((ok / mockMcq.length) * 100);
+    scoreCard = `<div class="q-card" style="border-color:var(--gold-bd)">
+      <p class="eyebrow">KẾT QUẢ PHẦN TRẮC NGHIỆM (ĐÃ LƯU LỊCH SỬ)</p>
+      <p class="score-big">${ok}/${mockMcq.length} (${pct}%)</p>
+      <p style="margin:6px 0 0;color:var(--mute)">${pct>=85?"Xuất sắc! Rất sẵn sàng đi phỏng vấn Kế toán tổng hợp / Thuế.":pct>=60?"Khá ổn. Xem kỹ giải thích và ví dụ bên dưới cho từng câu sai.":"Cần ôn kỹ lại các chuyên đề hay nhầm trước khi thi thật."}</p>
+    </div>`;
+  }
+  const bar = mockSubmitted ? "" : `<div class="timer-bar">
+    <div>Đã chọn: <strong>${doneCnt}/20</strong> câu TN · Thời gian còn lại: <span class="timer" id="mockClock">${fmtClock(mockSecs)}</span></div>
+    <button class="chip gold-btn" id="submitMockBtn">✓ Nộp bài &amp; chấm điểm</button>
+  </div>`;
+  const mcqHtml = mockMcq.map((q, i) => renderQuestionCard(q, `TN ${i+1}/20`, { isMock: true })).join("");
+  const esHtml = `<div class="hero" style="margin-top:20px"><p class="eyebrow">PHẦN II — 3 CÂU TÌNH HUỐNG TỰ LUẬN</p><p class="hero-sub" style="margin:0">${mockSubmitted?"Đối chiếu câu trả lời của bạn với đáp án mẫu bên dưới.":"Tự soạn ý chính trước khi bấm nộp bài để xem đáp án gợi ý."}</p></div>` +
+    mockEssays.map((e, i) => `<article class="q-card">
+      <div class="q-meta"><span class="tag">Tự luận ${i+1}/3</span><span class="tag">${esc(TP[e.tp]?.short || e.tp)}</span></div>
+      <p class="q-text">${esc(e.q)}</p>
+      <textarea class="ta" data-mocknote="${e.id}" placeholder="Ghi nhanh hướng xử lý của bạn...">${esc(mockEssayNotes[e.id] || "")}</textarea>
+      ${mockSubmitted?`<div class="fb"><strong>Đáp án gợi ý:</strong><p>${e.ans}</p></div>`:""}
+    </article>`).join("");
+
+  $("mockBody").innerHTML = scoreCard + bar + mcqHtml + esHtml;
+  bindCardEvents($("mockBody"), true);
+  $("mockBody").querySelectorAll("[data-mocknote]").forEach(t => t.oninput = () => {
+    mockEssayNotes[t.dataset.mocknote] = t.value;
+  });
+  if ($("submitMockBtn")) $("submitMockBtn").onclick = submitMock;
+}
+$("startMockBtn").onclick = startMock;
+$("resetMockBtn").onclick = () => { clearInterval(mockTimer); mockMcq = []; mockEssayNotes = {}; renderMockIntro(); };
+
+/* ===== SEARCH & SAVED MODALS ===== */
+function openSearchModal() {
+  $("searchModal").classList.remove("hide");
+  $("searchInput").focus();
+  doSearch("");
+}
+function closeSearchModal() { $("searchModal").classList.add("hide"); }
+function doSearch(raw) {
+  const kw = raw.trim().toLowerCase();
+  const hits = [];
+  ALL_Q.forEach(q => {
+    if (!kw || (q.q + " " + q.why + " " + q.ex + " " + TP[q.tp].full).toLowerCase().includes(kw)) {
+      hits.push({ kind: "TN", title: q.q, sub: `${TP[q.tp].short} · ${q.why.slice(0,90)}...`, act: () => {
+        selTp = "all"; selSrc = "all"; quizMode = "practice";
+        document.querySelectorAll("#view-quiz .seg-btn").forEach(x => x.classList.toggle("active", x.dataset.mode === "practice"));
+        document.querySelectorAll("#sourceRow [data-src]").forEach(x => x.classList.toggle("active", x.dataset.src === "all"));
+        currentOrder = [q, ...ALL_Q.filter(x => x.id !== q.id)];
+        curPage = 1;
+        renderChapterChips();
+        closeSearchModal();
+        switchView("quiz");
+      }});
+    }
+  });
+  ESSAYS.forEach(e => {
+    if (!kw || (e.q + " " + e.ans).toLowerCase().includes(kw)) {
+      hits.push({ kind: "Tự luận", title: e.q, sub: TP[e.tp].short, act: () => {
+        esFilter = "all";
+        document.querySelectorAll("#view-essay .seg-btn").forEach(x => x.classList.toggle("active", x.dataset.esf === "all"));
+        closeSearchModal();
+        switchView("essay");
+      }});
+    }
+  });
+  TP_KEYS.forEach(k => {
+    const h = HANDBOOK[k];
+    if (!kw || (h.t + " " + h.bullets.join(" ")).toLowerCase().includes(kw)) {
+      hits.push({ kind: "Cẩm nang", title: h.t, sub: "Mở chuyên đề trong Cẩm nang", act: () => {
+        hbKey = k; closeSearchModal(); switchView("handbook");
+      }});
+    }
+  });
+
+  const shown = hits.slice(0, 40);
+  $("searchResults").innerHTML = shown.length
+    ? shown.map((h, i) => `<button class="res-item" data-hi="${i}"><span class="tag">${esc(h.kind)}</span> <strong style="margin-left:4px">${esc(h.title.slice(0,120))}</strong><div style="font-size:.8rem;color:var(--mute);margin-top:4px">${esc(h.sub)}</div></button>`).join("")
+    : `<p style="color:var(--mute);margin:6px">Không tìm thấy kết quả cho “${esc(raw)}”.</p>`;
+  $("searchResults").querySelectorAll("[data-hi]").forEach(b => b.onclick = () => shown[+b.dataset.hi].act());
+}
+$("openSearch").onclick = openSearchModal;
+$("closeSearch").onclick = closeSearchModal;
+$("searchInput").oninput = e => doSearch(e.target.value);
+$("searchModal").onclick = e => { if (e.target === $("searchModal")) closeSearchModal(); };
+
+function openSavedModal() {
+  $("savedModal").classList.remove("hide");
+  const list = ALL_Q.filter(q => savedSet.has(q.id));
+  if (!list.length) {
+    $("savedList").innerHTML = `<p style="color:var(--mute);margin:6px">Bạn chưa lưu câu hỏi nào. Bấm nút <strong>☆ Lưu</strong> ở góc phải mỗi câu để đánh dấu ôn lại.</p>`;
+    return;
+  }
+  $("savedList").innerHTML = list.map(q => `<div class="res-item" style="display:flex;justify-content:space-between;gap:10px;align-items:start">
+    <div style="cursor:pointer" data-jump="${q.id}"><span class="tag">${esc(TP[q.tp].short)}</span><div style="font-weight:600;margin-top:4px">${esc(q.q)}</div><div style="font-size:.8rem;color:var(--ok);margin-top:4px">Đáp án: ${esc(q.o[q.a])}</div></div>
+    <button class="chip" data-unsave="${q.id}">Bỏ lưu</button>
+  </div>`).join("");
+  $("savedList").querySelectorAll("[data-unsave]").forEach(b => b.onclick = () => {
+    savedSet.delete(b.dataset.unsave); syncSetsToState(); openSavedModal(); renderQuizBody();
+  });
+  $("savedList").querySelectorAll("[data-jump]").forEach(d => d.onclick = () => {
+    const q = ALL_Q.find(x => x.id === d.dataset.jump);
+    if (!q) return;
+    selTp = "all"; selSrc = "all"; quizMode = "practice";
+    document.querySelectorAll("#view-quiz .seg-btn").forEach(x => x.classList.toggle("active", x.dataset.mode === "practice"));
+    document.querySelectorAll("#sourceRow [data-src]").forEach(x => x.classList.toggle("active", x.dataset.src === "all"));
+    currentOrder = [q, ...ALL_Q.filter(x => x.id !== q.id)];
+    curPage = 1;
+    renderChapterChips();
+    $("savedModal").classList.add("hide");
+    switchView("quiz");
+  });
+}
+$("openSaved").onclick = openSavedModal;
+$("closeSaved").onclick = () => $("savedModal").classList.add("hide");
+$("savedModal").onclick = e => { if (e.target === $("savedModal")) $("savedModal").classList.add("hide"); };
+
+document.addEventListener("keydown", e => {
+  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
+    e.preventDefault();
+    openSearchModal();
+  } else if (e.key === "Escape") {
+    closeSearchModal();
+    $("savedModal").classList.add("hide");
+  }
+});
+
+/* ===== GOOGLE SHEETS CSV LOADER (TÙY CHỌN) ===== */
+function parseCSV(text) {
+  const rows = []; let row = [], val = "", inQ = false;
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i], n = text[i + 1];
+    if (inQ) {
+      if (c === '"' && n === '"') { val += '"'; i++; }
+      else if (c === '"') inQ = false;
+      else val += c;
+    } else {
+      if (c === '"') inQ = true;
+      else if (c === ",") { row.push(val); val = ""; }
+      else if (c === "\n" || c === "\r") {
+        if (c === "\r" && n === "\n") i++;
+        row.push(val); rows.push(row); row = []; val = "";
+      } else val += c;
+    }
+  }
+  if (val || row.length) { row.push(val); rows.push(row); }
+  return rows;
+}
+async function loadSheet() {
+  if (!SHEET_CSV_URL) return;
+  try {
+    const res = await fetch(SHEET_CSV_URL);
+    if (!res.ok) return;
+    const rows = parseCSV(await res.text());
+    let added = 0;
+    for (let r = 1; r < rows.length; r++) {
+      const [tp,q,o1,o2,o3,o4,a,why,ex] = rows[r].map(s => (s || "").trim());
+      if (!q || !o1 || !o2 || !TP[tp]) continue;
+      ALL_Q.push({
+        id: "csv_" + r, tp, src: "csv", q,
+        o: [o1,o2,o3,o4].filter(Boolean),
+        a: Math.max(0, Math.min(3, parseInt(a, 10) || 0)),
+        why: why || "Đối chiếu quy định kế toán – thuế hiện hành.",
+        ex: ex || "Áp dụng kiểm tra trên chứng từ thực tế của DN."
+      });
+      added++;
+    }
+    if (added > 0) {
+      updateHeaderBadges();
+      renderChapterChips();
+      rebuildOrder(false);
+      renderQuizBody();
+    }
+  } catch {}
+}
+
+/* ===== INIT ===== */
+applyTheme(S.theme || "dark");
+updateHeaderBadges();
+rebuildOrder(false);
+renderChapterChips();
+renderQuizBody();
+loadSheet();
+</script>
+</body>
+</html>
